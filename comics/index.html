@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comics by Kamil Braun about software, mathematics, and the occasional job interview.">
+  <title>Comics — Kamil Braun</title>
+  <style>
+    :root { color-scheme: light; --ink: #171717; --muted: #595959; --line: #dedede; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+    main { max-width: 880px; padding: 40px clamp(16px, 5vw, 40px); margin: 0 auto; }
+    a { color: inherit; text-underline-offset: .26em; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .back, .contents, .meta { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .875rem; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.1; }
+    h1 { margin: 40px 0 12px; font-size: clamp(48px, 9vw, 76px); letter-spacing: -.05em; }
+    h2 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 42px); letter-spacing: -.035em; }
+    header p { margin: 0; color: var(--muted); }
+    .contents { margin-top: 24px; padding-left: 1.5rem; }
+    .contents li + li { margin-top: 6px; }
+    article { border-top: 1px solid var(--ink); padding-top: 24px; margin-top: 48px; scroll-margin-top: 16px; }
+    .meta { color: var(--muted); margin: 0 0 20px; }
+    .page { display: block; border: 1px solid var(--line); }
+    .page + .page { margin-top: 12px; }
+    img { display: block; width: 100%; height: auto; }
+    footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back" href="../">← Kamil Braun</a>
+      <h1>Comics</h1>
+      <p>Software, mathematics, and the occasional job interview.</p>
+      <nav aria-label="Comic archive">
+        <ol class="contents">
+          <li><a href="#just-write-a-function">I’ll Just Write a Function</a></li>
+          <li><a href="#proof-of-human">Proof of Human</a></li>
+          <li><a href="#the-door-was-open">The Door Was Open. Just Not Now.</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <article id="just-write-a-function" aria-labelledby="function-title">
+      <h2 id="function-title">I’ll Just Write a Function</h2>
+      <p class="meta">The category-theoretic motherfucker · 2 pages</p>
+      <a class="page" href="images/just-write-a-function-1.webp" aria-label="I’ll Just Write a Function, page 1, full size">
+        <img src="images/just-write-a-function-1.webp" width="1440" height="2226" decoding="async" alt="A junior engineer wants one function to remove duplicate invoices. After a phase of design patterns and factory factories, the now senior engineer is back to writing one function, this time with category theory.">
+      </a>
+      <a class="page" href="images/just-write-a-function-2.webp" aria-label="I’ll Just Write a Function, page 2, full size">
+        <img src="images/just-write-a-function-2.webp" width="1440" height="2226" loading="lazy" decoding="async" alt="The diagram commutes and the deduplication function is idempotent, but Haskell’s group only combines adjacent duplicates. Invoice A still gets charged twice in the batch A, B, A.">
+      </a>
+    </article>
+
+    <article id="proof-of-human" aria-labelledby="human-title">
+      <h2 id="human-title">Proof of Human</h2>
+      <p class="meta">Micro1 / The Lean 4 Gig · 2 pages</p>
+      <a class="page" href="images/proof-of-human-1.webp" aria-label="Proof of Human, page 1, full size">
+        <img src="images/proof-of-human-1.webp" width="1440" height="1861" loading="lazy" decoding="async" alt="A job reviewing AI-generated proofs requires an AI interview first. BŁOB calls it a human at the entrance to a roundabout, not a human in the loop.">
+      </a>
+      <a class="page" href="images/proof-of-human-2.webp" aria-label="Proof of Human, page 2, full size">
+        <img src="images/proof-of-human-2.webp" width="1440" height="1861" loading="lazy" decoding="async" alt="Walaszecus asks what happens to hours that don’t make it onto the invoice. BŁOB declines the AI interview, and the human recruiter accepts no without asking for a proof.">
+      </a>
+    </article>
+
+    <article id="the-door-was-open" aria-labelledby="door-title">
+      <h2 id="door-title">The Door Was Open. Just Not Now.</h2>
+      <p class="meta">Rerun / Latest-at · 3 pages</p>
+      <a class="page" href="images/the-door-was-open-1.webp" aria-label="The Door Was Open. Just Not Now., page 1, full size">
+        <img src="images/the-door-was-open-1.webp" width="1440" height="1861" loading="lazy" decoding="async" alt="The camera shows a closed door at impact, but the latest door sensor reading says open. That reading is ten seconds old.">
+      </a>
+      <a class="page" href="images/the-door-was-open-2.webp" aria-label="The Door Was Open. Just Not Now., page 2, full size">
+        <img src="images/the-door-was-open-2.webp" width="1440" height="1861" loading="lazy" decoding="async" alt="Three hundred camera frames still leave just one door reading. An old reading is useful for replay; deciding whether to move needs a rule for stale data.">
+      </a>
+      <a class="page" href="images/the-door-was-open-3.webp" aria-label="The Door Was Open. Just Not Now., page 3, full size">
+        <img src="images/the-door-was-open-3.webp" width="1440" height="1861" loading="lazy" decoding="async" alt="Quantum Janitor plugs it in. The display says the current door state is unknown, and the robot stays put. The invoice lists one unit of plugging it in.">
+      </a>
+    </article>
+
+    <footer><a class="back" href="../">← Back to the homepage</a></footer>
+  </main>
+</body>
+</html>

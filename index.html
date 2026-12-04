@@ -66,16 +66,31 @@
     /* Typography and banner. */
     main { max-width: 1120px; }
     header { grid-template-columns: minmax(0, 1fr); }
-    nav { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    nav { grid-column: 1 / -1; grid-row: 3; margin-top: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
     .eyebrow, nav, h2, .meta, .links, footer, figcaption { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
-    .eyebrow { grid-column: 1 / -1; }
+    .eyebrow { grid-column: 1 / -1; grid-row: 1; }
     h1, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
-    h1 { grid-column: 1; grid-row: 4; margin: 40px 0 24px; font-size: clamp(44px, 6vw, 68px); letter-spacing: -.045em; }
-    header > p.intro { grid-column: 1; grid-row: 5; font-size: 22px; }
-    header > p:not(.eyebrow):not(.intro) { grid-column: 1; grid-row: 6; font-size: 15px; }
+    h1 { grid-column: 1; grid-row: 5; margin: 40px 0 24px; font-size: clamp(44px, 6vw, 68px); letter-spacing: -.045em; }
+    header > p.intro { grid-column: 1; grid-row: 6; font-size: 22px; }
+    header > p:not(.eyebrow):not(.intro) { grid-column: 1; grid-row: 7; font-size: 15px; }
     h3 { font-size: 26px; }
     h2 { font-size: 12px; font-weight: 500; }
-    .banner { grid-column: 1 / -1; grid-row: 3; margin: 56px 0 0; }
+    .comics-link {
+      grid-row: 2;
+      display: inline-flex;
+      justify-self: start;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      font: 600 14px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+      text-decoration: none;
+    }
+    .comics-link:hover { background: #fff; color: var(--ink); }
+    .banner { grid-column: 1 / -1; grid-row: 4; margin: 56px 0 0; }
     .banner img { display: block; width: 100%; height: auto; }
     @media (max-width: 900px) { .banner img { max-width: 440px; margin: 0 auto; } }
     .project, .research-note { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; }
@@ -91,6 +106,7 @@
   <main>
     <header>
       <p class="eyebrow">Software &amp; mathematics</p>
+      <a class="comics-link" href="./comics/">Comics <span aria-hidden="true">↗</span></a>
       <h1>Kamil Braun</h1>
       <p class="intro">I'm a software engineer specializing in distributed systems, database internals, and correctness.</p>
       <p>At ScyllaDB and poolside, I worked on consensus protocols, database control planes, and infrastructure for training programming models. I'm also interested in programming languages, formal verification in Lean, and the connections between mathematics and software, including AI-assisted mathematical research.</p>
