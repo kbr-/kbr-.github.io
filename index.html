@@ -70,9 +70,9 @@
     .eyebrow, nav, h2, .meta, .links, footer, figcaption { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
     .eyebrow { grid-column: 1 / -1; grid-row: 1; }
     h1, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
-    h1 { grid-column: 1; grid-row: 5; margin: 40px 0 24px; font-size: clamp(44px, 6vw, 68px); letter-spacing: -.045em; }
-    header > p.intro { grid-column: 1; grid-row: 6; font-size: 22px; }
-    header > p:not(.eyebrow):not(.intro) { grid-column: 1; grid-row: 7; font-size: 15px; }
+    h1 { grid-column: 1; grid-row: 6; margin: 40px 0 24px; font-size: clamp(44px, 6vw, 68px); letter-spacing: -.045em; }
+    header > p.intro { grid-column: 1; grid-row: 7; font-size: 22px; }
+    header > p:not(.eyebrow):not(.intro) { grid-column: 1; grid-row: 8; font-size: 15px; }
     h3 { font-size: 26px; }
     h2 { font-size: 12px; font-weight: 500; }
     .comics-link {
@@ -92,7 +92,14 @@
     .comics-link:hover { background: #fff; color: var(--ink); }
     .banner { grid-column: 1 / -1; grid-row: 4; margin: 56px 0 0; }
     .banner img { display: block; width: 100%; height: auto; }
-    @media (max-width: 900px) { .banner img { max-width: 440px; margin: 0 auto; } }
+    .arcade { grid-column: 1 / -1; grid-row: 5; width: 100%; margin: 24px auto 0; border: 1px solid var(--ink); }
+    .arcade-bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 8px 12px; border-bottom: 1px solid var(--ink); font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .arcade-bar h2 { margin: 0; }
+    .arcade iframe { display: block; width: 100%; height: 480px; border: 0; background: #fff; }
+    @media (max-width: 900px) {
+      .banner img, .arcade { max-width: 440px; }
+      .banner img { margin: 0 auto; }
+    }
     .project, .research-note { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; }
     @media (max-width: 900px) {
       header { display: block; }
@@ -101,6 +108,15 @@
       .project, .research-note { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     }
   </style>
+  <script>
+    window.addEventListener('message', (event) => {
+      const frame = document.getElementById('arcade-frame');
+      if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
+      if (event.data?.type !== 'claudopus:height') return;
+      const { height } = event.data;
+      if (Number.isSafeInteger(height) && height > 0) frame.style.height = `${height}px`;
+    });
+  </script>
 </head>
 <body>
   <main>
@@ -126,6 +142,17 @@
           <img src="banner.webp" width="2172" height="430" alt="A Mayer–Vietoris diagram on a torus: one-forms on two overlapping open sets U and V, the short exact sequences of differential forms connected by d, and a SymPy check that d²f = 0.">
         </picture>
       </figure>
+      <!-- FABULA FICTA: Walaszecus zamawia czarno-biały automat. Gobelinus odbarwia ekran.
+           Walaszecus wkłada kolorowy ekran z powrotem; rama zostaje biała.
+           BUILD WALASZECUS — RAMA, NIE DRUGA GRA: idem ludus in iframe; sine copia motoris.
+           MANA: una magistra ludi, duplex publicatio GitHub Pages; non deploy hic. -->
+      <div class="arcade" role="region" aria-labelledby="arcade-title">
+        <div class="arcade-bar">
+          <h2 id="arcade-title">Claudopus vs Astralisk</h2>
+          <a href="/claudopus-vs-astralisk/">Open standalone <span aria-hidden="true">↗</span></a>
+        </div>
+        <iframe id="arcade-frame" src="/claudopus-vs-astralisk/?embed=1" title="Play Claudopus vs Astralisk"></iframe>
+      </div>
     </header>
 
     <section id="projects" aria-labelledby="projects-heading">
