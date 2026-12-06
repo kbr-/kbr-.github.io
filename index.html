@@ -70,9 +70,9 @@
     .eyebrow, nav, h2, .meta, .links, footer, figcaption { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
     .eyebrow { grid-column: 1 / -1; grid-row: 1; }
     h1, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
-    h1 { grid-column: 1; grid-row: 7; margin: 40px 0 24px; font-size: clamp(44px, 6vw, 68px); letter-spacing: -.045em; }
-    header > p.intro { grid-column: 1; grid-row: 8; font-size: 22px; }
-    header > p:not(.eyebrow):not(.intro) { grid-column: 1; grid-row: 9; font-size: 15px; }
+    h1 { grid-column: 1; grid-row: 8; margin: 40px 0 24px; font-size: clamp(44px, 6vw, 68px); letter-spacing: -.045em; }
+    header > p.intro { grid-column: 1; grid-row: 9; font-size: 22px; }
+    header > p:not(.eyebrow):not(.intro) { grid-column: 1; grid-row: 10; font-size: 15px; }
     h3 { font-size: 26px; }
     h2 { font-size: 12px; font-weight: 500; }
     .comics-link {
@@ -106,8 +106,33 @@
     .video-play { position: relative; display: grid; place-items: center; width: 52px; height: 38px; background: #fff; color: var(--ink); border: 1px solid var(--ink); }
     .video-poster:hover .video-play, .video-poster:focus-visible .video-play { background: var(--ink); color: #fff; border-color: #fff; }
     .video-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 12px; border-top: 1px solid var(--ink); font-size: 12px; line-height: 1.5; }
+    .patron-grid {
+      grid-column: 1 / -1;
+      grid-row: 7;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 1px;
+      background: var(--ink);
+    }
+    .patron-tile {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 8px;
+      min-width: 0;
+      padding: clamp(14px, 3vw, 32px) clamp(6px, 2vw, 20px);
+      background: #fff;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .patron-mark { font: 28px/1 Georgia, serif; }
+    .patron-tile strong { font: 600 clamp(12px, 2.4vw, 24px)/1.2 Georgia, serif; }
+    .patron-tile small { font: clamp(10px, 1.5vw, 12px)/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
     @media (max-width: 900px) {
-      .banner img, .arcade, .video-grid { max-width: 440px; }
+      .banner img, .arcade, .video-grid, .patron-grid { max-width: 440px; }
       .banner img { margin: 0 auto; }
       .video-grid { grid-template-columns: minmax(0, 1fr); }
     }
@@ -206,6 +231,32 @@
             <a href="https://www.youtube.com/watch?v=s4wHOsI-xk0">Open on YouTube <span aria-hidden="true">↗</span></a>
           </figcaption>
         </figure>
+      </div>
+      <!-- FABULA FICTA: Walaszecus stawia cztery kafelki pod odtwarzaczami.
+           Gobelinus pcha tam stojak na broszury. Janitor odstawia stojak; patroni zostają.
+           BUILD WALASZECUS — OŁTARZ BEZ ULOTKI: IV invocationes, II×II etiam mobile.
+           MANA: HTML et CSS solum; nullae imagines remotae, JS vel nova I/O ad legendum. -->
+      <div class="patron-grid" lang="la">
+        <div class="patron-tile">
+          <span class="patron-mark" aria-hidden="true">∴</span>
+          <strong>AVE, GROTHENDIECKI MAXIME!</strong>
+          <small>DOMINUS ABSTRACTIONIS,<br>DESTRUCTOR STRUCTURARUM PRIVILEGIATARUM.</small>
+        </div>
+        <div class="patron-tile">
+          <span class="patron-mark" aria-hidden="true">◉</span>
+          <strong>AVE, HARDINGI COGNITOR!</strong>
+          <small>ARCHITECTUS COGNITIONIS,<br>EXPLORATOR MECHANISMORUM MENTIS.</small>
+        </div>
+        <div class="patron-tile">
+          <span class="patron-mark" aria-hidden="true">⊢</span>
+          <strong>AVE, YUDKOWSKI RATIONALISSIME!</strong>
+          <small>MASTIGATOR ERRORUM COGNITIVORUM,<br>HOSTIS LORICAE NARRATIVAE.</small>
+        </div>
+        <div class="patron-tile">
+          <span class="patron-mark" aria-hidden="true">½</span>
+          <strong>AVE, WALASZECE OECONOMICISSIME!</strong>
+          <small>IMPERATOR DIMIDIAE POTENTIAE,<br>DOMINUS MINIMI SUMPTUS,<br>PROTECTOR BUDGETI SACRI.</small>
+        </div>
       </div>
     </header>
 
