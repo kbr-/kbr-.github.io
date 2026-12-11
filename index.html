@@ -296,16 +296,12 @@
       </article>
       <article class="project">
         <div class="project-heading">
-          <h3>LattiStore &amp; LPaxos</h3>
-        <p class="meta">Research prototype · Rust · Distributed systems</p>
+          <h3>Elenxis</h3>
+          <p class="meta">Framework · Lean 4 · Specification review</p>
         </div>
         <div class="project-description">
-          <p>A distributed key-value store with strictly serializable transactions, built on LPaxos: my replication algorithm for building fault-tolerant, linearizable services without replicated logs.</p>
-        <p>I developed the algorithm and implementation as part of my master's work in computer science. LattiStore includes a small transaction language and a runnable multi-node setup. It is a proof of concept; persistent storage is not implemented.</p>
-        <p class="links">
-          <a href="https://github.com/LPaxos/lattistore">LattiStore source</a>
-          <a href="https://github.com/LPaxos/LPaxos">LPaxos research</a>
-        </p>
+          <p>A proof-backed framework for reviewing specifications before implementation. Elenxis helps engineers and AI agents test whether a specification admits unwanted behavior, rules out valid behavior, or is impossible to satisfy.</p>
+          <p class="links"><a href="https://github.com/kbr-/elenxis">Elenxis source</a></p>
         </div>
       </article>
       <article class="project">
@@ -317,6 +313,20 @@
           <p>Android apps, proven: write an app's state, behavior and UI in Lean, prove properties of that code, and compile it into the app, so the code you prove is the code that runs. A small Kotlin host renders native Android Views and Canvas drawing and performs platform effects.</p>
           <p>The architecture follows Elm's model/update/view loop and Roc's separation of application logic from platform effects. Examples include SnackNet, a maze-chase game written entirely in Lean.</p>
           <p class="links"><a href="https://github.com/kbr-/kotlean">Kotlean source</a></p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-heading">
+          <h3>LattiStore &amp; LPaxos</h3>
+        <p class="meta">Research prototype · Rust · Distributed systems</p>
+        </div>
+        <div class="project-description">
+          <p>A distributed key-value store with strictly serializable transactions, built on LPaxos: my replication algorithm for building fault-tolerant, linearizable services without replicated logs.</p>
+        <p>I developed the algorithm and implementation as part of my master's work in computer science. LattiStore includes a small transaction language and a runnable multi-node setup. It is a proof of concept; persistent storage is not implemented.</p>
+        <p class="links">
+          <a href="https://github.com/LPaxos/lattistore">LattiStore source</a>
+          <a href="https://github.com/LPaxos/LPaxos">LPaxos research</a>
+        </p>
         </div>
       </article>
       <article class="project">
@@ -375,6 +385,16 @@
             <a href="https://arxiv.org/abs/2609.23015">arXiv abstract</a>
             <a href="https://arxiv.org/pdf/2609.23015">Read the paper (PDF)</a>
           </p>
+        </div>
+      </article>
+      <article class="research-note">
+        <div class="project-heading">
+          <h3>Lean 4 ⟶ ZFC + κ↑</h3>
+          <p class="meta">Formalization · Lean 4 · Foundations</p>
+        </div>
+        <div class="project-description">
+          <p>A proof in Lean that the type theory of Lean 4, as formalized by Lean4Lean, has a sound interpretation in set theory. In any environment with a set-theoretic model, no closed term can prove every proposition.</p>
+          <p class="links"><a href="https://github.com/kbr-/lean4-zfc-embed">lean4-zfc-embed on GitHub</a></p>
         </div>
       </article>
       <article class="research-note">
