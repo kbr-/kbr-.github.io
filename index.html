@@ -75,13 +75,20 @@
     header > p:not(.eyebrow):not(.intro) { grid-column: 1; grid-row: 10; font-size: 15px; }
     h3 { font-size: 26px; }
     h2 { font-size: 12px; font-weight: 500; }
-    .comics-link {
+    .comic-links {
+      grid-column: 1 / -1;
       grid-row: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 16px;
+    }
+    .comics-link {
       display: inline-flex;
       justify-self: start;
       align-items: center;
       gap: .75rem;
-      margin-top: 16px;
       padding: 8px 14px;
       border: 1px solid var(--ink);
       background: var(--ink);
@@ -175,7 +182,10 @@
   <main>
     <header>
       <p class="eyebrow">Software &amp; mathematics</p>
-      <a class="comics-link" href="./comics/">Comics <span aria-hidden="true">↗</span></a>
+      <div class="comic-links">
+        <a class="comics-link" href="./comics/">Comics <span aria-hidden="true">↗</span></a>
+        <a class="comics-link" href="./grothpunk/"><span aria-hidden="true">⚙️</span> GROTHPUNK</a>
+      </div>
       <h1>Kamil Braun</h1>
       <p class="intro">I'm a software engineer specializing in distributed systems, database internals, and correctness.</p>
       <p>At ScyllaDB and poolside, I worked on consensus protocols, database control planes, and infrastructure for training programming models. I'm also interested in programming languages, formal verification in Lean, and the connections between mathematics and software, including AI-assisted mathematical research.</p>
