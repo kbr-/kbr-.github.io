@@ -12,6 +12,8 @@
     h1 { margin: 16px 0 0; font: 700 clamp(36px, 8vw, 64px)/1.1 Georgia, serif; }
     a { color: inherit; text-underline-offset: .25em; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+    .admission { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
+    .admission a { display: inline-grid; min-width: 2.75rem; min-height: 2.75rem; place-items: center; border: 1px solid currentColor; }
     .comic { background: #201517; }
     .comic img { display: block; width: 100%; height: auto; margin-bottom: 2.105263%; }
     .comic { display: flow-root; }
@@ -22,8 +24,13 @@
     <header>
       <a href="../">← Strona główna</a>
       <h1>PILOT</h1>
+      <nav class="admission" aria-label="Wejścia do PILOTA">
+        <span lang="en">ADMISSION</span>
+        <a aria-label="Wejście I" href="https://raw.githubusercontent.com/kbr-/kbr-.github.io/9ab06b738f4875e9733ffee9c9075312d33d4864/grothpunk/pilot.webp">I</a>
+        <a aria-label="Wejście II" href="#pilot-panels">II</a>
+      </nav>
     </header>
-    <div class="comic" role="group" aria-label="Żniwiarz 1 — PILOT, polski komiks w 24 kadrach">
+    <div id="pilot-panels" class="comic" role="group" aria-label="Żniwiarz 1 — PILOT, polski komiks w 24 kadrach">
       <img src="panels/panel-1.webp" width="760" height="504" alt="Kadr 1">
       <img src="panels/panel-2.webp" width="760" height="504" alt="Kadr 2" loading="lazy">
       <img src="panels/panel-3.webp" width="760" height="504" alt="Kadr 3" loading="lazy">
