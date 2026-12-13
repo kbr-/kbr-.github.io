@@ -24,6 +24,11 @@
     .page { display: block; border: 1px solid var(--line); }
     .page + .page { margin-top: 12px; }
     img { display: block; width: 100%; height: auto; }
+    .exhibit-case { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 16px; }
+    .exhibit-mount { border: 1px solid var(--line); min-block-size: 9rem; padding: 16px; }
+    .exhibit-mount p { margin: 0 0 .75rem; }
+    .exhibit-mount summary { cursor: pointer; }
+    .exhibit-frame { border: 1px solid var(--line); min-block-size: 4rem; margin-inline: 0; }
     footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; }
   </style>
 </head>
@@ -428,6 +433,15 @@
       <a class="page" href="images/post-quantum-pre-details-2.webp" aria-label="Post-Quantum. Pre-Details, page 2, full size">
         <img src="images/post-quantum-pre-details-2.webp" width="1440" height="1861" loading="lazy" decoding="async" alt="The migration may be overdue even if the briefing is weak. Quantum Janitor says to inventory the cryptography and plan the migration without putting an unverified claim in the ticket.">
       </a>
+    </article>
+
+    <article id="seat-reserved" aria-labelledby="seat-reserved-title">
+      <h2 id="seat-reserved-title">SEAT RESERVED.</h2>
+      <p class="meta">Accession 01</p>
+      <div class="exhibit-case">
+        <div class="exhibit-mount"></div>
+        <div class="exhibit-mount"></div>
+      </div>
     </article>
 
     <footer><a class="back" href="../">← Back to the homepage</a></footer>
