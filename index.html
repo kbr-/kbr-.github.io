@@ -154,6 +154,31 @@
     .merdiformator-title { font-size: 20px; white-space: nowrap; }
     .helianthus-mark { display: block; width: clamp(184px, 19vw, 260px); height: auto; margin: clamp(48px, 8vw, 96px) auto 0; }
     @media (min-width: 1024px) { .helianthus-mark { width: 390px; } }
+
+    .altar {
+      margin: 0 0 clamp(32px, 5vw, 64px);
+      padding: clamp(20px, 5vw, 52px);
+      border: 1px solid #6d5940;
+      border-block-start: 4px solid #c9a46c;
+      background: #1c1917;
+      color: #f5efe5;
+      overflow-wrap: anywhere;
+    }
+    .altar h2 {
+      margin: 0 auto 24px;
+      color: #efc88a;
+      font: 400 clamp(27px, 4.8vw, 49px)/1.12 Georgia, "Times New Roman", serif;
+      letter-spacing: -.025em;
+      text-transform: none;
+    }
+    .altar-copy { max-width: 68ch; margin-inline: auto; }
+    .altar strong { color: #efc88a; }
+    .altar-seal {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #6d5940;
+    }
+    .altar-signature { margin-bottom: 0; font: 600 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; }
   </style>
   <script>
     window.addEventListener('message', (event) => {
@@ -180,6 +205,18 @@
 </head>
 <body>
   <main>
+    <section class="altar" id="p-np-altar" aria-labelledby="altar-title">
+      <div class="altar-copy">
+        <h2 id="altar-title"><span class="nowrap">P = NP</span> — Q.E.D. ON THE BLACKBOARD. ALARM BELLS OFF IT.</h2>
+        <p><strong>P = NP alone doesn’t break encryption.</strong> But if the proof gives us an algorithm fast enough to work against the key sizes in use today, much of modern cryptography could become obsolete almost overnight. The consequences wouldn’t stay inside mathematics or computer science.</p>
+        <p><strong>Who could die?</strong> Covert military informants, intelligence agents, undercover operatives, dissidents, whistleblowers, and members of resistance movements. A life can depend on whether someone can read a single message and put a name to it. Nobody has to intercept that message tomorrow. They may already have intercepted it yesterday.</p>
+        <p><strong>Who could lose their health or freedom?</strong> Opponents of authoritarian regimes, journalists, persecuted minorities, and others already at risk. Exposed communications could lead to imprisonment, torture, blackmail, and persecution. Compromised medical systems and critical infrastructure could endanger even people whose private messages were never the target.</p>
+        <p><strong>Who could lose their privacy?</strong> Potentially billions of people. Private conversations, medical records, financial histories, intimate photos, and confidential documents could become readable without consent. Rotating keys tomorrow won’t un-intercept yesterday’s messages.</p>
+        <p><strong>SPECIFICATIO PRIMA: “polynomial-time” does not mean “fast in practice.”</strong> The scale of the danger depends on how fast the algorithm actually is, who gets it and when, and whether alternative safeguards can be deployed in time. Information-theoretically secure cryptography does not fall merely because computation gets faster.</p>
+        <p class="altar-seal"><strong>VERITAS ANTE VICTORIAM.</strong> P = NP would be a mathematical breakthrough. A practical algorithm without adequate safeguards could be a humanitarian catastrophe. Both can be true.</p>
+        <p class="altar-signature">GROTHCORE 🌻</p>
+      </div>
+    </section>
     <header>
       <p class="eyebrow">Software &amp; mathematics</p>
       <div class="comic-links">
