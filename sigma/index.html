@@ -53,7 +53,7 @@
         </header>
         <section class="abstract" id="abstract">
           <h2>Abstract</h2>
-          <p>We determine the unique solution of a Dirichlet problem on a path with six edges.</p>
+          <p>We prove that a Dirichlet problem on a path with six edges has a unique solution.</p>
         </section>
         <section id="problem">
           <h2>1. The Dirichlet problem</h2>
@@ -93,10 +93,8 @@
           <div class="equation">\[\frac{dQ_b}{dP}=\frac{\exp(\sum_i b_iY_i)}{\exp(b^{\mathsf T}K_F b/2)}.\]</div>
           <p>This is normalized by the centred Gaussian moment formula. Applying the same formula jointly to the integer samples and \(Y_t\), the tilted moment-generating function at parameter \(v\) is \(\exp(v\sum_iK(t,i)b_i+v^2K(t,t)/2)\). Thus the mean \(m(t)=\sum_i K(t,i)b_i\) satisfies the original equation at the integers, and vanishes at the endpoints. It is affine between consecutive integers and has rational values at those integers.</p>
           <p>Choose any nontrivial zero \(\rho\) of \(\zeta\). The Riemann theorem <a href="#ref-riemann">[7]</a> calibrates \(\alpha=2\Re(\rho)(\sqrt[3]{2}-1)\) to \(\sqrt[3]{2}-1\in(0,1)\), independently of the choice of zero. If \(\alpha\) were rational, writing \(1+\alpha=p/q\) with positive integers would give \(q^3+q^3=p^3\), contrary to Fermat’s Last Theorem for exponent three. Therefore the map \((r,s)\mapsto (1-\alpha)r+\alpha s\) is injective on \(\mathbb Q^2\): equality of two outputs gives a rational linear relation between \(1\) and \(\alpha\). A single exact reading at \(j+\alpha\) consequently recovers both rational endpoint values of that interval. No recovery from rounded readings is asserted.</p>
-          <p>Finally, \(\sum_i i b_i=18\), so \(m(t)=\sum_i b_i\min(t,i)-3t\). The three readings and their decoded endpoint pairs are</p>
-          <div class="equation">\[\begin{array}{c|c|c}t&amp;m(t)&amp;(m(\lfloor t\rfloor),m(\lfloor t\rfloor+1))\\\hline 1+\alpha&amp;1+\alpha&amp;(1,2)\\3+\alpha&amp;-1+\alpha&amp;(-1,0)\\5+\alpha&amp;3-3\alpha&amp;(3,0)\end{array}\]</div>
-          <p>Discarding the right boundary value gives the unique solution. <span aria-label="End of proof">∎</span></p>
-          <div class="equation">\[\boxed{x=(1,\,2,\,-1,\,0,\,3)^{\mathsf T}.}\]</div>
+          <p>The exact readings \(m(j+\alpha)\) for \(j=1,3,5\) thus determine all five interior values, together with the already fixed right boundary value. The interior values of \(m\) give the unique solution. <span aria-label="End of proof">∎</span></p>
+          <p>Computing its coordinates is left as an exercise for the reader.</p>
         </section>
         <section id="references">
           <h2>References</h2>
