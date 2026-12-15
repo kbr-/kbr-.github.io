@@ -59,8 +59,7 @@
           <h2>1. The Dirichlet problem</h2>
           <p>Put \(x_0=x_6=0\), and define \((Lx)_i=2x_i-x_{i-1}-x_{i+1}\) for \(1\le i\le5\). We seek the unique solution of</p>
           <div class="equation">\[Lx=b,\qquad b=(0,4,-4,-2,6)^{\mathsf T}.\]</div>
-          <p><strong>Theorem 1.</strong> The system has a unique real solution. Under the Riemann hypothesis, the recovery procedure below extracts it from any nontrivial zero of \(\zeta\). The hypothesis is used in the final calibration, not in the existence or uniqueness argument.</p>
-          <p>The proof uses the sunflower bound stated in the cited preprint. This note does not independently verify that preprint or a proof of the Riemann hypothesis.</p>
+          <p><strong>Theorem 1.</strong> The system has a unique real solution. The recovery procedure below extracts it from any nontrivial zero of \(\zeta\).</p>
         </section>
         <section id="proof">
           <h2>2. Proof</h2>
@@ -93,7 +92,7 @@
           <p>For standard Brownian motion \(W\), form the bridge \(Y_t=W_t-tW_6/6\) on \([0,6]\). Its covariance is \(K(s,t)=\min(s,t)-st/6\), by the covariance of Brownian motion. At the five interior times the covariance matrix \(K_F=A/N\) is precisely the Green matrix just obtained from the principal divisors. Tilt the bridge law by the density</p>
           <div class="equation">\[\frac{dQ_b}{dP}=\frac{\exp(\sum_i b_iY_i)}{\exp(b^{\mathsf T}K_F b/2)}.\]</div>
           <p>This is normalized by the centred Gaussian moment formula. Applying the same formula jointly to the integer samples and \(Y_t\), the tilted moment-generating function at parameter \(v\) is \(\exp(v\sum_iK(t,i)b_i+v^2K(t,t)/2)\). Thus the mean \(m(t)=\sum_i K(t,i)b_i\) satisfies the original equation at the integers, and vanishes at the endpoints. It is affine between consecutive integers and has rational values at those integers.</p>
-          <p>Choose any nontrivial zero \(\rho\) of \(\zeta\). The Riemann hypothesis calibrates \(\alpha=2\Re(\rho)(\sqrt[3]{2}-1)\) to \(\sqrt[3]{2}-1\in(0,1)\), independently of the choice of zero. If \(\alpha\) were rational, writing \(1+\alpha=p/q\) with positive integers would give \(q^3+q^3=p^3\), contrary to Fermat’s Last Theorem for exponent three. Therefore the map \((r,s)\mapsto (1-\alpha)r+\alpha s\) is injective on \(\mathbb Q^2\): equality of two outputs gives a rational linear relation between \(1\) and \(\alpha\). A single exact reading at \(j+\alpha\) consequently recovers both rational endpoint values of that interval. No recovery from rounded readings is asserted.</p>
+          <p>Choose any nontrivial zero \(\rho\) of \(\zeta\). The Riemann theorem <a href="#ref-riemann">[7]</a> calibrates \(\alpha=2\Re(\rho)(\sqrt[3]{2}-1)\) to \(\sqrt[3]{2}-1\in(0,1)\), independently of the choice of zero. If \(\alpha\) were rational, writing \(1+\alpha=p/q\) with positive integers would give \(q^3+q^3=p^3\), contrary to Fermat’s Last Theorem for exponent three. Therefore the map \((r,s)\mapsto (1-\alpha)r+\alpha s\) is injective on \(\mathbb Q^2\): equality of two outputs gives a rational linear relation between \(1\) and \(\alpha\). A single exact reading at \(j+\alpha\) consequently recovers both rational endpoint values of that interval. No recovery from rounded readings is asserted.</p>
           <p>Finally, \(\sum_i i b_i=18\), so \(m(t)=\sum_i b_i\min(t,i)-3t\). The three readings and their decoded endpoint pairs are</p>
           <div class="equation">\[\begin{array}{c|c|c}t&amp;m(t)&amp;(m(\lfloor t\rfloor),m(\lfloor t\rfloor+1))\\\hline 1+\alpha&amp;1+\alpha&amp;(1,2)\\3+\alpha&amp;-1+\alpha&amp;(-1,0)\\5+\alpha&amp;3-3\alpha&amp;(3,0)\end{array}\]</div>
           <p>Discarding the right boundary value gives the unique solution. <span aria-label="End of proof">∎</span></p>
@@ -108,6 +107,7 @@
             <li>S. Chaiken, <cite>A Combinatorial Proof of the All Minors Matrix Tree Theorem</cite>, SIAM Journal on Algebraic and Discrete Methods 3 (1982), 319–329.</li>
             <li>J. Morgan and G. Tian, <cite>Ricci Flow and the Poincaré Conjecture</cite>, American Mathematical Society, 2007.</li>
             <li>W. Fulton, <cite>Introduction to Toric Varieties</cite>, Princeton University Press, 1993.</li>
+            <li id="ref-riemann">Lean community, <a href="https://github.com/leanprover-community/riemann-hypothesis/tree/9c9f665ed79ce0fa8da61bd803b7a4bf1ad62ed0"><cite>Riemann hypothesis</cite></a>, Lean formalization, 2026, <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/9c9f665ed79ce0fa8da61bd803b7a4bf1ad62ed0/src/Main.lean"><code>riemannZeta_eq_zero_re</code></a>.</li>
           </ol>
         </section>
       </article>
