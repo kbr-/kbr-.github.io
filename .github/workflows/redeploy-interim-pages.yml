@@ -1,4 +1,4 @@
-# BUILD — ONE PUSH, TWO PAGES. Dispatch only the interim Pages workflow after a main push.
+# BUILD — ONE PUSH, TWO PAGES. Send an empty signal commit, never a site tree or a personal token.
 # Fiction: Janitor rings the second desk's bell without changing either address on the wall.
 # GROTHCORE 🌻
 name: Redeploy interim Pages
@@ -6,11 +6,20 @@ on:
   push:
     branches: [main]
 permissions: {}
+concurrency:
+  group: interim-pages-signal
+  cancel-in-progress: false
 jobs:
-  dispatch:
+  signal:
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch the interim Pages build
-        env:
-          GH_TOKEN: ${{ secrets.INTERIM_PAGES_DISPATCH_TOKEN }}
-        run: gh workflow run pages-from-source.yml --repo kbr-/kbr-is-a-dev-redirect --ref main
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: kbr-/kbr-is-a-dev-redirect
+          ref: refs/heads/main
+          ssh-key: ${{ secrets.INTERIM_PAGES_DEPLOY_KEY }}
+          path: interim
+      - name: Signal the interim Pages build
+        run: |
+          git -C interim -c user.name='Interim Pages relay' -c user.email='actions@users.noreply.github.com' commit --allow-empty -m "Redeploy site main ${GITHUB_SHA}"
+          git -C interim push origin HEAD:refs/heads/main
