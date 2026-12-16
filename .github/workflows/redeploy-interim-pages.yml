@@ -1,0 +1,16 @@
+# BUILD — ONE PUSH, TWO PAGES. Dispatch only the interim Pages workflow after a main push.
+# Fiction: Janitor rings the second desk's bell without changing either address on the wall.
+# GROTHCORE 🌻
+name: Redeploy interim Pages
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the interim Pages build
+        env:
+          GH_TOKEN: ${{ secrets.INTERIM_PAGES_DISPATCH_TOKEN }}
+        run: gh workflow run pages-from-source.yml --repo kbr-/kbr-is-a-dev-redirect --ref main
