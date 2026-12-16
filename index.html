@@ -182,7 +182,17 @@
     .merdiformator-divider { margin: 28px 0 64px; border: 0; border-top: 1px solid var(--ink); }
     @media (max-width: 800px) { .merdiformator-divider { margin-bottom: 48px; } }
     .merdiformator-altar { text-align: center; }
-    .merdiformator-links { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .merdiformator-links {
+      display: grid;
+      gap: 12px;
+      width: fit-content;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 0 auto;
+      padding: 0 0 0 1.25em;
+      list-style: disc outside;
+      text-align: left;
+    }
     .merdiformator-altar a { color: inherit; text-decoration-color: #c9a46c; }
     .merdiformator-altar a:focus-visible { outline-color: #efc88a; }
   </style>
@@ -518,7 +528,7 @@
     <!-- MERDIFORMATTOR passed the formatter. -->
     <section class="altar merdiformator-altar" id="merdiformator" aria-labelledby="merdiformator-heading">
       <h2 id="merdiformator-heading">🤖 MERDIFORMATOR 🤖</h2>
-      <ul class="merdiformator-links" role="list">
+      <ul class="merdiformator-links">
         <li><a href="https://github.com/kbr-/shit-with-good-formatting/blob/master/ESSAY.en.md">Shit from the ass where I keep your rules</a></li>
         <li><a href="https://github.com/kbr-/merdiformator-common-tools">Common tools for dealing with MERDIFORMATORS</a></li>
       </ul>
