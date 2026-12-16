@@ -179,6 +179,8 @@
     }
     .altar-signature { margin-bottom: 0; font: 600 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; }
     .altar-postscript { text-align: center; }
+    .merdiformator-divider { margin: 28px 0 64px; border: 0; border-top: 1px solid var(--ink); }
+    @media (max-width: 800px) { .merdiformator-divider { margin-bottom: 48px; } }
     .merdiformator-altar { text-align: center; }
     .merdiformator-links { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
     .merdiformator-altar a { color: inherit; text-decoration-color: #c9a46c; }
@@ -510,6 +512,8 @@
         </div>
       </article>
     </section>
+
+    <hr class="merdiformator-divider" aria-hidden="true">
 
     <!-- MERDIFORMATTOR passed the formatter. -->
     <section class="altar merdiformator-altar" id="merdiformator" aria-labelledby="merdiformator-heading">
