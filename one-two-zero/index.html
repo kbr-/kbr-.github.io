@@ -154,7 +154,7 @@
           <p class="equation">C(Φ) = {h ∈ GL(V<sub>J</sub>) : hΦT<sub>S</sub>Φ⁻¹h⁻¹ = T<sub>J</sub>}.</p>
           <p>Apply the proof of Proposition 5 to the algebra isomorphism of <a href="#orthogonality">§1.7</a>. It is already graded and its degree-one part is Φ. The conjugacy theorem in the identity component of the target automorphism group supplies an element of C(Φ).</p>
           <p>Left multiplication by T<sub>J</sub> preserves C(Φ). Denote its set of orbits by Orb(Φ), and write Bij(<i>S</i>, <i>J</i>) for the set of bijections from <i>S</i> to <i>J</i>.</p>
-          <p><strong>Classification.</strong> There is a bijection Orb(Φ) → Bij(<i>S</i>, <i>J</i>). Each orbit has a unique representative for which the composite with Φ sends each variable class to a variable class.</p>
+          <p id="theorem-6"><strong>Theorem 6 (Classification of conjugators).</strong> There is a bijection Orb(Φ) → Bij(<i>S</i>, <i>J</i>). Each orbit has a unique representative for which the composite with Φ sends each variable class to a variable class.</p>
           <p><em>Proof.</em> For <i>h</i> ∈ C(Φ), the map <i>h</i>Φ carries the weight lines of T<sub>S</sub> to those of T<sub>J</sub>. It therefore determines a bijection σ<sub>h</sub> characterized by</p>
           <p class="equation">hΦ(ℂx<sub>p</sub>) = ℂy<sub>σ<sub>h</sub>(p)</sub>.</p>
           <p>Two elements <i>h</i> and <i>l</i> determine the same bijection precisely when <i>l</i><i>h</i>⁻¹ preserves each coordinate line of V<sub>J</sub>. This is equivalent to <i>l</i><i>h</i>⁻¹ ∈ T<sub>J</sub>, or T<sub>J</sub><i>h</i> = T<sub>J</sub><i>l</i>. The map on orbits is thus well defined and injective.</p>
@@ -162,12 +162,12 @@
           <p class="equation">h<sub>σ</sub> = M<sub>σ</sub>Ψ, &nbsp; h<sub>σ</sub>Φ = M<sub>σ</sub>.</p>
           <p>Since M<sub>σ</sub> conjugates T<sub>S</sub> to T<sub>J</sub>, the element <i>h</i><sub>σ</sub> belongs to C(Φ) and induces σ. It is the unique normalized representative: multiplying <i>h</i>Φ = M<sub>σ</sub> on the right by Ψ forces <i>h</i> = M<sub>σ</sub>Ψ. ∎</p>
           <h3 id="units">1.9. The sum of two units</h3>
-          <p><strong>Theorem 6.</strong> 1 + 1 = 2.</p>
+          <p><strong>Theorem 7.</strong> 1 + 1 = 2.</p>
           <p><em>Proof.</em> Put <i>P</i> = 1 ⊔ 1 and let ι₀, ι₁ : 1 → <i>P</i> be the canonical inclusions. Set <i>a</i> = ι₀(0) and <i>b</i> = ι₁(0). The assignments</p>
           <p class="equation">α(a) = L₋, &nbsp; α(b) = L₊</p>
           <p>define an injection α : <i>P</i> → <i>S</i>, since the lines are distinct. By <a href="#lines">§1.2</a> they exhaust <i>S</i>, so α is surjective. Let <i>A</i> : V<sub>P</sub> → V<sub>S</sub> be the induced relabelling of the variable classes. Then <i>A</i>T<sub>P</sub><i>A</i>⁻¹ = T<sub>S</sub>. Put</p>
           <p class="equation">Φ<sub>P</sub> = ΦA, &nbsp; Ψ<sub>P</sub> = A⁻¹Ψ.</p>
-          <p>Substitution in the conjugacy equation gives C(Φ<sub>P</sub>) = C(Φ), with the same left action of T<sub>J</sub>. The classification of <a href="#conjugators">§1.8</a> now gives</p>
+          <p>Substitution in the conjugacy equation gives C(Φ<sub>P</sub>) = C(Φ), with the same left action of T<sub>J</sub>. <a href="#theorem-6">Theorem 6</a> now gives</p>
           <p class="equation">Orb(Φ<sub>P</sub>) → Bij(P, J), &nbsp; T<sub>J</sub>h ↦ σ<sub>h</sub> ∘ α.</p>
           <p>Its inverse sends a bijection ρ to the orbit of M<sub>ρ</sub>Ψ<sub>P</sub>, where M<sub>ρ</sub> sends the variable class at <i>p</i> to <i>y</i><sub>ρ(p)</sub>. This is the unique normalized representative of that orbit.</p>
           <p>Since C(Φ) is nonempty, so is Bij(<i>P</i>, <i>J</i>). As <i>J</i> is the initial ordinal 2, we conclude that</p>
@@ -178,35 +178,35 @@
           <p>For finite-dimensional vector spaces over a common field, we use the identity</p>
           <p class="equation">dim(U ⊕ V) = dim U + dim V.</p>
           <p>Indeed, the canonical inclusions transport bases of the two summands to a family indexed by the disjoint union of their index sets. The projections show that this family spans and is linearly independent.</p>
-          <p>Fix a prime ℓ and put <i>E</i> = ℚ<sub>ℓ</sub>. For a complex scheme <i>Z</i> write H(<i>Z</i>) = H⁰<sub>ét</sub>(<i>Z</i>, <i>E</i>) and ν(<i>Z</i>) = dim<sub>E</sub> H(<i>Z</i>) when finite. Let <i>X</i> and <i>Y</i> be separately labelled copies of Spec(ℂ). The <a href="#ref-milne">degree-zero étale cohomology</a> of each geometric point has the constant section 1 as a basis. Thus ν(<i>X</i>) = ν(<i>Y</i>) = 1. On a finite disjoint union, restriction to the open and closed components identifies cohomology with the direct sum of their cohomologies. The inverse glues the sections.</p>
+          <p>Fix a prime ℓ. For a complex scheme <i>Z</i> write H(<i>Z</i>) = H⁰<sub>ét</sub>(<i>Z</i>, ℚ<sub>ℓ</sub>) and ν(<i>Z</i>) = dim<sub>ℚ<sub>ℓ</sub></sub> H(<i>Z</i>) when finite. Let <i>X</i> and <i>Y</i> be separately labelled copies of Spec(ℂ). The <a href="#ref-milne">degree-zero étale cohomology</a> of each geometric point has the constant section 1 as a basis. Thus ν(<i>X</i>) = ν(<i>Y</i>) = 1. On a finite disjoint union, restriction to the open and closed components identifies cohomology with the direct sum of their cohomologies. The inverse glues the sections.</p>
           <h3 id="representation">2.1. The permutation representation</h3>
           <p>Let <i>a</i> be the action of S₂ on <i>Z</i> = Spec(ℂ) ⊔ Spec(ℂ) by permutation of the components. Put ρ(<i>g</i>) = H(<i>a</i>(<i>g</i>⁻¹)). Contravariance gives ρ(<i>gh</i>) = ρ(<i>g</i>)ρ(<i>h</i>). In restriction coordinates the transposition <i>s</i> exchanges the two entries.</p>
-          <p>The vectors (1, 1) and (1, −1) span the trivial and sign representations, respectively. Their determinant is −2, nonzero in ℚ<sub>ℓ</sub> also for ℓ = 2. Hence ρ ≅ 𝟙 ⊕ sgn. In this basis ρ(<i>s</i>) has matrix <i>J</i> = diag(1, −1).</p>
+          <p>The vectors (1, 1) and (1, −1) span the trivial and sign representations, respectively. Their determinant is −2, nonzero in ℚ<sub>ℓ</sub> also for ℓ = 2. Hence ρ ≅ 𝟙 ⊕ sgn. In this basis ρ(<i>s</i>) has matrix <i>D</i><sub>s</sub> = diag(1, −1).</p>
           <h3 id="exchange">2.2. Exchange of summands</h3>
-          <p><strong>Theorem 7.</strong> ν(<i>X</i>) + ν(<i>Y</i>) = ν(<i>Y</i>) + ν(<i>X</i>).</p>
+          <p><strong>Theorem 8.</strong> ν(<i>X</i>) + ν(<i>Y</i>) = ν(<i>Y</i>) + ν(<i>X</i>).</p>
           <p><em>Proof.</em> Let σ : <i>X</i> ⊔ <i>Y</i> → <i>Y</i> ⊔ <i>X</i> exchange the positions of the summands. Let <i>i</i> and <i>j</i> identify the source and target, respectively, with <i>Z</i> in the indicated order. Then <i>j</i>σ = <i>a</i>(<i>s</i>)<i>i</i>. In the eigenbasis of §2.1, contravariance gives</p>
-          <p class="equation">σ* = H(i) J H(j)⁻¹.</p>
-          <p>Since <i>J</i>² is the identity, H(<i>j</i>) <i>J</i> H(<i>i</i>)⁻¹ is a two-sided inverse. Restricting to the components and taking dimensions gives</p>
-          <p class="equation">ν(X) + ν(Y) = dim<sub>E</sub> H(X ⊔ Y)<br>= dim<sub>E</sub> H(Y ⊔ X) = ν(Y) + ν(X).</p>
+          <p class="equation">σ* = H(i) D<sub>s</sub> H(j)⁻¹.</p>
+          <p>Since <i>D</i><sub>s</sub><sup>2</sup> is the identity, H(<i>j</i>) <i>D</i><sub>s</sub> H(<i>i</i>)⁻¹ is a two-sided inverse. Restricting to the components and taking dimensions gives</p>
+          <p class="equation">ν(X) + ν(Y) = dim<sub>ℚ<sub>ℓ</sub></sub> H(X ⊔ Y)<br>= dim<sub>ℚ<sub>ℓ</sub></sub> H(Y ⊔ X) = ν(Y) + ν(X).</p>
           <p>Substitution yields 1 + 1 = 1 + 1. ∎</p>
         </section>
         <section id="zero">
           <h2>3. Addition of zero</h2>
-          <p><strong>Lemma 8.</strong> An object <i>O</i> of an additive category is a zero object if and only if its identity is zero. In that case the zero endomorphism of every object <i>M</i> splits through <i>O</i>.</p>
+          <p><strong>Lemma 9.</strong> An object <i>O</i> of an additive category is a zero object if and only if its identity is zero. In that case the zero endomorphism of every object <i>M</i> splits through <i>O</i>.</p>
           <p><em>Proof.</em> If the identity of <i>O</i> is zero, every morphism into <i>O</i> vanishes by postcomposition with this identity. Every morphism out of <i>O</i> vanishes by precomposition. Conversely, a zero object has only one endomorphism. The zero maps in opposite directions between <i>M</i> and <i>O</i> therefore compose to zero on <i>M</i> and to the identity on <i>O</i>. ∎</p>
-          <p><strong>Proposition 9.</strong> For every object <i>M</i>, every zero object <i>O</i> and every nonnegative integer <i>n</i> in the setting of Lemma 8,</p>
+          <p><strong>Proposition 10.</strong> For every object <i>M</i>, every zero object <i>O</i> and every nonnegative integer <i>n</i> in the setting of Lemma 9,</p>
           <p class="equation">M ⊕ O<sup>⊕n</sup> ≅ M.</p>
-          <p><em>Proof.</em> Write <i>W</i> for the biproduct of copies of <i>O</i> indexed by <i>n</i>, with inclusions ι<sub>j</sub> and projections π<sub>j</sub>. By Lemma 8,</p>
+          <p><em>Proof.</em> Write <i>W</i> for the biproduct of copies of <i>O</i> indexed by <i>n</i>, with inclusions ι<sub>j</sub> and projections π<sub>j</sub>. By Lemma 9,</p>
           <p class="equation">id<sub>W</sub> = ∑<sub>j∈n</sub> ι<sub>j</sub> id<sub>O</sub> π<sub>j</sub> = 0.</p>
           <p>This includes the empty biproduct. The inclusion ι of <i>M</i> into <i>M</i> ⊕ <i>W</i> and the projection π onto <i>M</i> satisfy πι = id<sub>M</sub> and ιπ = diag(id<sub>M</sub>, 0) = id<sub>M⊕W</sub>. ∎</p>
           <p>We now work in the category of <a href="#ref-motives">Chow motives</a> over ℂ with rational coefficients. On <i>X</i> = Spec(ℂ) consider</p>
           <p class="equation">𝟙 = (X, Δ<sub>X</sub>, 0), &nbsp; 𝟘 = (X, 0, 0),</p>
-          <p>where Δ<sub>X</sub> is the diagonal class. The zero correspondence is idempotent. In the idempotent completion the identity of a summand is its defining projector. Lemma 8 therefore identifies 𝟘 as a zero object.</p>
-          <p><strong>Theorem 10.</strong> 1 + 0 = 1.</p>
+          <p>where Δ<sub>X</sub> is the diagonal class. The zero correspondence is idempotent. In the idempotent completion the identity of a summand is its defining projector. Lemma 9 therefore identifies 𝟘 as a zero object.</p>
+          <p><strong>Theorem 11.</strong> 1 + 0 = 1.</p>
           <p><em>Proof.</em> Put R(<i>M</i>) = Hom(𝟙, <i>M</i>), with morphisms acting by postcomposition. We have R(𝟘) = 0 and</p>
           <p class="equation">R(𝟙) = End(𝟙) ≅ CH⁰(X ×<sub>ℂ</sub> X)<sub>ℚ</sub> ≅ ℚ,</p>
           <p>since the class of the point freely generates the Chow group in codimension zero. The projections identify R(𝟙 ⊕ 𝟘) with R(𝟙) ⊕ R(𝟘). The inverse sends a pair of morphisms to the sum of their composites with the corresponding inclusions.</p>
-          <p>Taking <i>n</i> = 1 in Proposition 9 gives 𝟙 ⊕ 𝟘 ≅ 𝟙. Postcomposition with this isomorphism preserves dimension. Using the basis consisting of the identity for R(𝟙) and the empty basis for R(𝟘), we obtain</p>
+          <p>Taking <i>n</i> = 1 in Proposition 10 gives 𝟙 ⊕ 𝟘 ≅ 𝟙. Postcomposition with this isomorphism preserves dimension. Using the basis consisting of the identity for R(𝟙) and the empty basis for R(𝟘), we obtain</p>
           <p class="equation">1 + 0 = dim<sub>ℚ</sub> R(𝟙) + dim<sub>ℚ</sub> R(𝟘)<br>= dim<sub>ℚ</sub> R(𝟙 ⊕ 𝟘) = dim<sub>ℚ</sub> R(𝟙) = 1. ∎</p>
         </section>
         <section id="references">
