@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="We prove that 1 + 1 = 2, 1 + 1 = 1 + 1 and 1 + 0 = 1.">
+  <title>On one, two, and... zero.</title>
+  <style>
+    :root { color-scheme: light; --paper: #fffefa; --ink: #232220; --muted: #625e58; --red: #7e2929; --rule: #d7d0c5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.13rem/1.65 Georgia, 'Times New Roman', serif; }
+    a { color: var(--red); text-underline-offset: .15em; }
+    .masthead { padding: .65rem max(1.25rem, calc((100% - 74rem)/2)); background: #762727; color: white; font: .85rem/1.5 system-ui, sans-serif; }
+    .masthead a { color: inherit; }
+    .layout { max-width: 76rem; margin: auto; padding: 2rem 1.25rem 4rem; display: grid; grid-template-columns: 14rem minmax(0, 49rem); gap: 3rem; justify-content: center; }
+    nav { align-self: start; position: sticky; top: 1.5rem; border-inline-start: 2px solid var(--rule); padding-inline-start: 1rem; font: .86rem/1.5 system-ui, sans-serif; }
+    nav a { display: block; padding: .28rem 0; }
+    header { text-align: center; padding: 1rem 0 1.8rem; border-bottom: 1px solid var(--rule); }
+    .kicker { font: .76rem/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--red); }
+    h1 { font-size: clamp(2.05rem, 5vw, 3.1rem); line-height: 1.09; margin: .6rem 0 .75rem; font-weight: normal; }
+    h2 { font-size: 1.55rem; line-height: 1.25; border-bottom: 1px solid var(--rule); padding-bottom: .28rem; }
+    h3 { font-size: 1.21rem; line-height: 1.3; }
+    section { scroll-margin-top: 1rem; margin-top: 2.45rem; }
+    .abstract { background: #f4f0e9; margin: 1.6rem 0; padding: .9rem 1.25rem; }
+    .abstract h2 { border: 0; margin: 0; font-size: 1.15rem; }
+    .abstract p { margin: .5rem 0 0; }
+    .equation { text-align: center; }
+    main { overflow-wrap: anywhere; }
+    .equation, sub, sup { font-family: math, Georgia, serif; }
+    .refs li { margin-bottom: .45rem; overflow-wrap: anywhere; }
+    @media (max-width: 58rem) { .layout { display: block; max-width: 49rem; padding-top: 1rem; } nav { position: static; margin-bottom: 1rem; } nav a { display: inline-block; margin-right: .9rem; } }
+    @media print { .masthead, nav { display: none; } .layout { display: block; padding: 0; } body { background: white; font-size: 11pt; } h2, h3 { break-after: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="masthead"><a href="../">Kamil Braun</a> / Mathematics</div>
+  <div class="layout">
+    <nav aria-label="Contents">
+      <strong>Contents</strong>
+      <a href="#abstract">Abstract</a>
+      <a href="#addition">1. Addition of units</a>
+      <a href="#reconstruction">1.1. Reconstruction</a>
+      <a href="#dual-numbers">1.2. The dual numbers</a>
+      <a href="#commutativity">2. Commutativity</a>
+      <a href="#representation">2.1. The permutation representation</a>
+      <a href="#zero">3. Addition of zero</a>
+      <a href="#references">References</a>
+    </nav>
+    <main>
+      <article>
+        <header>
+          <div class="kicker">Research note · HTML edition</div>
+          <h1>On one, two, and... zero.</h1>
+        </header>
+        <section class="abstract" id="abstract">
+          <h2>Abstract</h2>
+          <p>We prove that 1 + 1 = 2, 1 + 1 = 1 + 1 and 1 + 0 = 1.</p>
+        </section>
+        <section id="addition">
+          <h2>1. Addition of units</h2>
+          <p>For finite sets <i>A</i> and <i>B</i>, we use the convention |<i>A</i>| + |<i>B</i>| = |<i>A</i> ⊔ <i>B</i>|, where the two summands carry distinct tags. In particular, the dimension of a direct sum of finite-dimensional vector spaces is the sum of their dimensions: the canonical inclusions send bases of the summands to a basis indexed by the disjoint union of the two index sets.</p>
+          <h3 id="reconstruction">1.1. Reconstruction</h3>
+          <p>Let <i>K</i> be a finite simplicial complex on its vertex set <i>V</i>. Thus <i>K</i> contains the empty face and every singleton in <i>V</i>, and is closed under passage to subsets. For <i>S</i> ⊆ <i>V</i>, write <i>x</i><sub>S</sub> for the product of the variables indexed by <i>S</i>, with empty product 1. Put</p>
+          <p class="equation">Q<sub>K</sub> = ℂ[x<sub>v</sub> : v ∈ V] / (x<sub>v</sub>² : v ∈ V; x<sub>S</sub> : S ⊆ V, S ∉ K).</p>
+          <p><strong>Lemma 1.</strong> The classes [<i>x</i><sub>S</sub>], for <i>S</i> ∈ <i>K</i>, form a basis of Q<sub>K</sub> over ℂ.</p>
+          <p><em>Proof.</em> The defining ideal is spanned by the monomials divisible by one of its displayed generators. The remaining monomials are square-free and their supports contain no nonface. By downward closure these supports are precisely the faces of <i>K</i>. The assertion follows from the monomial basis of the polynomial ring. ∎</p>
+          <p><strong>Proposition 2.</strong> Two finite simplicial complexes <i>K</i> and <i>L</i> are isomorphic if and only if Q<sub>K</sub> and Q<sub>L</sub> are isomorphic as ℂ-algebras.</p>
+          <p><em>Proof.</em> A simplicial isomorphism relabels the variables and identifies the defining ideals. Conversely, suppose given an algebra isomorphism. In Q<sub>K</sub> the ideal 𝔪 generated by the variables is nilpotent by Lemma 1, and its residue field is ℂ. Hence it is the unique maximal ideal. Since the algebra is generated in degree one, 𝔪<sup>d</sup> is the sum of its homogeneous components of degrees at least <i>d</i>. The maps from the degree-<i>d</i> components to 𝔪<sup>d</sup>/𝔪<sup>d+1</sup> therefore identify the graded algebra with its associated graded algebra. The same holds for <i>L</i>. Passing to associated graded algebras gives a graded isomorphism ψ : Q<sub>K</sub> → Q<sub>L</sub>.</p>
+          <p>Let G<sub>K</sub> be the group of graded automorphisms. Restriction to degree one realizes it as a closed subgroup of the general linear group of that component. Indeed, the vanishing of the defining relations after linear substitution imposes polynomial equations on the matrix entries. An invertible substitution satisfying these equations induces a surjective endomorphism, hence an automorphism by finite dimensionality.</p>
+          <p>Independent rescaling of the variables preserves the monomial ideal. Thus G<sub>K</sub> contains the full diagonal torus T<sub>K</sub>. Its centralizer in the ambient general linear group is diagonal, since the coordinate characters are distinct. In particular T<sub>K</sub> is maximal. The same argument applies to T<sub>L</sub>.</p>
+          <p>Both ψT<sub>K</sub>ψ⁻¹ and T<sub>L</sub> are maximal tori in the identity component of G<sub>L</sub>. By the <a href="#ref-borel">conjugacy theorem for maximal tori</a>, there is an element <i>g</i> of that component such that</p>
+          <p class="equation">(gψ) T<sub>K</sub> (gψ)⁻¹ = T<sub>L</sub>.</p>
+          <p>The common eigenlines in degree one are exactly the coordinate lines. Thus <i>g</i>ψ sends each variable class to a nonzero scalar multiple of a variable class, inducing a bijection σ of vertex sets. By multiplicativity and Lemma 1,</p>
+          <p class="equation">S ∈ K ⇔ [x<sub>S</sub>] ≠ 0 ⇔ [x<sub>σ[S]</sub>] ≠ 0 ⇔ σ[S] ∈ L.</p>
+          <p>Consequently σ is a simplicial isomorphism. ∎</p>
+          <h3 id="dual-numbers">1.2. The dual numbers</h3>
+          <p><strong>Theorem 3.</strong> 1 + 1 = 2.</p>
+          <p><em>Proof.</em> Let <i>A</i> = {<i>a</i>} and <i>B</i> = {<i>b</i>}. The map τ taking the first tagged element to ∅ and the second to {<i>v</i>} identifies <i>A</i> ⊔ <i>B</i> with the faces of the complex Δ on the single vertex <i>v</i>.</p>
+          <p>Let Λ be any finite simplicial complex whose algebra is isomorphic to D = ℂ[ε]/(ε²). Such a complex exists: for Δ, send the class of <i>x</i><sub>v</sub> to the class of ε. Proposition 2 supplies a simplicial isomorphism σ : Δ → Λ. Transporting the basis of Lemma 1 along the induced bijection of faces gives the following basis of Q<sub>Λ</sub> indexed by <i>A</i> ⊔ <i>B</i>:</p>
+          <p class="equation">p ↦ [x<sub>σ[τ(p)]</sub>].</p>
+          <p>Division by ε² gives each element of D a unique representative of the form <i>c</i> + <i>d</i>ε. Hence the classes of 1 and ε form a basis. We obtain</p>
+          <p class="equation">1 + 1 = |A ⊔ B| = dim<sub>ℂ</sub> Q<sub>Λ</sub> = dim<sub>ℂ</sub> D = 2. ∎</p>
+        </section>
+        <section id="commutativity">
+          <h2>2. Commutativity</h2>
+          <p>Fix a prime ℓ. For a complex scheme <i>Z</i> put H(<i>Z</i>) = H⁰<sub>ét</sub>(<i>Z</i>, ℚ<sub>ℓ</sub>) and write ν(<i>Z</i>) for its dimension over ℚ<sub>ℓ</sub> when finite. Let <i>X</i> and <i>Y</i> be separately labelled copies of Spec(ℂ). The <a href="#ref-milne">degree-zero étale cohomology</a> of each geometric point consists of the constant sections. Thus ν(<i>X</i>) = ν(<i>Y</i>) = 1.</p>
+          <p><strong>Theorem 4.</strong> ν(<i>X</i>) + ν(<i>Y</i>) = ν(<i>Y</i>) + ν(<i>X</i>).</p>
+          <p><em>Proof.</em> Let σ : <i>X</i> ⊔ <i>Y</i> → <i>Y</i> ⊔ <i>X</i> exchange the positions of the two summands. Contravariant functoriality makes σ* an isomorphism with inverse (σ⁻¹)*. Restriction to the two open and closed components identifies the cohomology of each disjoint union with the direct sum of the cohomologies of its components. Taking dimensions gives</p>
+          <p class="equation">ν(X) + ν(Y) = dim H(X ⊔ Y)<br>= dim H(Y ⊔ X) = ν(Y) + ν(X).</p>
+          <p>Substitution yields 1 + 1 = 1 + 1. ∎</p>
+          <h3 id="representation">2.1. The permutation representation</h3>
+          <p>Let <i>a</i> be the action of S₂ on <i>Z</i> = Spec(ℂ) ⊔ Spec(ℂ) by permutation of the components. Put ρ(<i>g</i>) = H(<i>a</i>(<i>g</i>⁻¹)). Contravariance gives ρ(<i>gh</i>) = ρ(<i>g</i>)ρ(<i>h</i>). In restriction coordinates the transposition exchanges the two entries. The vectors (1, 1) and (1, −1) span the trivial and sign representations, respectively. Their determinant is −2, nonzero in ℚ<sub>ℓ</sub> also for ℓ = 2. Hence ρ ≅ 𝟙 ⊕ sgn.</p>
+        </section>
+        <section id="zero">
+          <h2>3. Addition of zero</h2>
+          <p>Work in the category of <a href="#ref-motives">Chow motives</a> over ℂ with rational coefficients. On <i>X</i> = Spec(ℂ) consider the two motives</p>
+          <p class="equation">𝟙 = (X, Δ<sub>X</sub>, 0), &nbsp; 𝟘 = (X, 0, 0),</p>
+          <p>where Δ<sub>X</sub> is the diagonal class. Both triples have Tate twist zero.</p>
+          <p><strong>Lemma 5.</strong> The motive 𝟘 is a zero object.</p>
+          <p><em>Proof.</em> The zero correspondence is idempotent. In the idempotent completion the identity of a summand is its defining projector. Thus id<sub>𝟘</sub> = 0. Every morphism into 𝟘 is unchanged by postcomposition with this identity and is therefore zero. Precomposition gives the same conclusion for every morphism out of 𝟘. The zero morphisms exist by additivity. ∎</p>
+          <p><strong>Theorem 6.</strong> 1 + 0 = 1.</p>
+          <p><em>Proof.</em> For the canonical inclusion ι : 𝟙 → 𝟙 ⊕ 𝟘 and projection π : 𝟙 ⊕ 𝟘 → 𝟙, the biproduct identities give</p>
+          <p class="equation">πι = id<sub>𝟙</sub>, &nbsp; ιπ = diag(id<sub>𝟙</sub>, 0) = id<sub>𝟙⊕𝟘</sub>.</p>
+          <p>Apply R(<i>M</i>) = Hom(𝟙, <i>M</i>), acting on morphisms by postcomposition. We have R(𝟘) = 0 by Lemma 5 and R(𝟙) = End(𝟙) ≅ CH⁰(Spec(ℂ))<sub>ℚ</sub> ≅ ℚ. The two projections identify R(𝟙 ⊕ 𝟘) with R(𝟙) ⊕ R(𝟘): the inverse sends a pair of morphisms to the sum of their composites with the corresponding inclusions. Since R(π) has inverse R(ι),</p>
+          <p class="equation">1 + 0 = dim<sub>ℚ</sub> R(𝟙) + dim<sub>ℚ</sub> R(𝟘)<br>= dim<sub>ℚ</sub> R(𝟙 ⊕ 𝟘) = dim<sub>ℚ</sub> R(𝟙) = 1. ∎</p>
+          <p><strong>Corollary 7.</strong> In any additive category with zero object <i>O</i>, the zero endomorphism of <i>M</i> splits through <i>O</i>, and <i>M</i> ⊕ <i>O</i><sup>⊕n</sup> ≅ <i>M</i> for every nonnegative integer <i>n</i>.</p>
+          <p><em>Proof.</em> The zero maps in opposite directions compose to zero on <i>M</i> and to the identity on <i>O</i>. The preceding inclusion and projection argument applies to any object in place of 𝟙. Induct on <i>n</i>, starting with the empty biproduct <i>O</i>. ∎</p>
+        </section>
+        <section id="references">
+          <h2>References</h2>
+          <ol class="refs">
+            <li id="ref-borel">A. Borel, <cite>Linear Algebraic Groups</cite>, 2nd ed., Springer, 1991.</li>
+            <li id="ref-milne">J. S. Milne, <cite>Étale Cohomology</cite>, Princeton University Press, 1980.</li>
+            <li id="ref-motives">A. J. Scholl, <cite>Classical motives</cite>, in <cite>Motives</cite>, Proceedings of Symposia in Pure Mathematics 55, Part 1, American Mathematical Society, 1994, 163–187.</li>
+          </ol>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
