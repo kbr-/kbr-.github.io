@@ -28,6 +28,7 @@
     main { overflow-wrap: anywhere; }
     .equation, sub, sup { font-family: math, Georgia, serif; }
     .refs li { margin-bottom: .45rem; overflow-wrap: anywhere; }
+    @media (min-width: 58.01rem) { nav { max-height: calc(100vh - 3rem); overflow-y: auto; } }
     @media (max-width: 58rem) { .layout { display: block; max-width: 49rem; padding-top: 1rem; } nav { position: static; margin-bottom: 1rem; } nav a { display: inline-block; margin-right: .9rem; } }
     @media print { .masthead, nav { display: none; } .layout { display: block; padding: 0; } body { background: white; font-size: 11pt; } h2, h3 { break-after: avoid; } }
   </style>
@@ -45,6 +46,9 @@
       <a href="#reconstruction">1.4. Reconstruction</a>
       <a href="#dual-numbers">1.5. The dual numbers</a>
       <a href="#discrete">1.6. Discrete complexes</a>
+      <a href="#orthogonality">1.7. Orthogonality</a>
+      <a href="#conjugators">1.8. Classification of conjugators</a>
+      <a href="#units">1.9. The sum of two units</a>
       <a href="#commutativity">2. Commutativity</a>
       <a href="#representation">2.1. The permutation representation</a>
       <a href="#exchange">2.2. Exchange of summands</a>
@@ -65,7 +69,7 @@
           <h2>1. Addition of units</h2>
           <p>We identify finite cardinals with finite von Neumann ordinals. In particular, 0 = ∅, 1 = {0} and 2 = {0, 1}. For finite sets <i>A</i> and <i>B</i> we put</p>
           <p class="equation">A ⊔ B = ({0} × A) ∪ ({1} × B),<br>|A| + |B| = |A ⊔ B|.</p>
-          <p>Since 0 ∈ 1 but 0 ∉ 0, the elements of 2 are distinct. Neither an empty set nor a singleton maps onto 2. Thus 2 is an initial ordinal. It suffices to construct a bijection from <i>P</i> = 1 ⊔ 1 to 2.</p>
+          <p>Since 0 ∈ 1 but 0 ∉ 0, the elements of 2 are distinct. Neither an empty set nor a singleton maps onto 2. Thus 2 is an initial ordinal. Write <i>J</i> = 2. A bijection from <i>A</i> ⊔ <i>B</i> to <i>J</i> then implies |<i>A</i>| + |<i>B</i>| = 2.</p>
           <h3 id="conjugacy">1.1. Conjugacy of maximal tori</h3>
           <p>We first fix a field <i>k</i> with a specified element <i>r</i> distinct from zero and unity. For an explicit construction take <i>o</i> = ∅, <i>e</i> = {∅} and <i>r</i> = {{∅}}. On these symbols define commutative operations with additive identity <i>o</i>, multiplicative identity <i>e</i> and absorbing element <i>o</i> for multiplication, subject to</p>
           <p class="equation">e + e = r, &nbsp; r + r = e, &nbsp; e + r = o, &nbsp; r · r = e.</p>
@@ -86,15 +90,15 @@
           <p class="equation">(1 − r)p + q = rq + (1 − r)s,</p>
           <p>or equivalently <i>q</i> = <i>s</i> − <i>p</i>. Thus <i>T</i> is the centralizer of <i>t</i> in <i>B</i>. Every torus containing <i>T</i> lies in this centralizer, proving maximality.</p>
           <p>For a subgroup <i>H</i> of <i>B</i>(<i>k</i>), let Fix(<i>H</i>) denote the set of lines stable under every element of <i>H</i>. Write ℓ(<i>x</i>, <i>y</i>) for the line spanned by a nonzero vector (<i>x</i>, <i>y</i>).</p>
-          <p>Put <i>a</i> = (0, 0) and <i>b</i> = (1, 0) in <i>P</i>. The rule</p>
-          <p class="equation">α(a) = ℓ(1, 0), &nbsp; α(b) = ℓ(1, 1)</p>
-          <p>defines an injection into Fix(<i>T</i>(<i>k</i>)): the lines are distinct, and the formula for the action shows that each is stable.</p>
+          <p>Put <i>S</i> = Fix(<i>T</i>(<i>k</i>)). The formula for the action of <i>T</i> shows that the distinct lines</p>
+          <p class="equation">L₋ = ℓ(1, 0), &nbsp; L₊ = ℓ(1, 1)</p>
+          <p>belong to <i>S</i>.</p>
           <p>We classify the lines stable under <i>D</i>(<i>k</i>). Both axes are stable. Every line other than ℓ(1, 0) has a unique representative (<i>x</i>, 1). Stability under diag(<i>r</i>, 1) forces <i>rx</i> = <i>x</i>, hence <i>x</i> = 0.</p>
           <p>Proposition 2 applied to <i>t</i> gives the parameter (1 − <i>r</i>)/(<i>r</i> − 1) = −1. The resulting shear <i>g</i>(<i>x</i>, <i>y</i>) = (<i>x</i> − <i>y</i>, <i>y</i>) induces a bijection γ : Fix(<i>T</i>(<i>k</i>)) → Fix(<i>D</i>(<i>k</i>)), since <i>D</i>(<i>k</i>)<i>gL</i> = <i>gT</i>(<i>k</i>)<i>L</i> and the inverse is induced by <i>g</i>⁻¹. Now</p>
-          <p class="equation">γα(a) = ℓ(1, 0), &nbsp; γα(b) = ℓ(0, 1).</p>
-          <p>These images exhaust the stable lines of the diagonal subgroup. It follows that α is surjective.</p>
-          <p>Associate to each axis the real coordinate projector onto the corresponding axis of ℝ². This uses the coordinate labels alone. The resulting matrices are exactly the diagonal idempotents of trace one: each diagonal entry is zero or one, and precisely one is nonzero. The map diag(<i>p</i>, <i>q</i>) ↦ <i>q</i> − <i>p</i> sends these projectors bijectively to the real roots of <i>z</i>² = 1, by the factorization (<i>z</i> − 1)(<i>z</i> + 1) = 0. Composing with γα gives a bijection</p>
-          <p class="equation">z : P → {t ∈ ℝ : t² = 1}.</p>
+          <p class="equation">γ(L₋) = ℓ(1, 0), &nbsp; γ(L₊) = ℓ(0, 1).</p>
+          <p>These images exhaust the stable lines of the diagonal subgroup. Applying γ⁻¹ gives <i>S</i> = {<i>L</i>₋, <i>L</i>₊}.</p>
+          <p>Associate to each axis the real coordinate projector onto the corresponding axis of ℝ². This uses the coordinate labels alone. The resulting matrices are exactly the diagonal idempotents of trace one: each diagonal entry is zero or one, and precisely one is nonzero. The map diag(<i>p</i>, <i>q</i>) ↦ <i>q</i> − <i>p</i> sends these projectors bijectively to the real roots of <i>z</i>² = 1, by the factorization (<i>z</i> − 1)(<i>z</i> + 1) = 0. Composing with γ gives a bijection</p>
+          <p class="equation">z : S → {t ∈ ℝ : t² = 1}, &nbsp; z(L₋) = −1, &nbsp; z(L₊) = 1.</p>
           <h3 id="matchings">1.3. Perfect matchings</h3>
           <p>Consider a square with vertices <i>A</i>, <i>B</i>, <i>C</i>, <i>D</i> in cyclic order. Let <i>U</i> = {<i>B</i>, <i>D</i>} be the neighbours of <i>A</i> and let <i>s</i> exchange them. Label the identity permutation by 0 and <i>s</i> by 1. Evaluation at <i>B</i> identifies the permutation group of <i>U</i> with <i>U</i>, since the image of <i>B</i> determines the remaining image. Testing whether the result equals <i>D</i> identifies <i>U</i> with the truth values ⊥ and ⊤.</p>
           <p>On an even cycle of length 2<i>n</i>, with <i>n</i> ≥ 2, the truth values select the first or second neighbour of a fixed vertex, respectively. Once its matching edge is chosen, the remaining path admits a unique perfect matching, forced successively from an endpoint. On the square, ⊥ and ⊤ select, respectively,</p>
@@ -113,7 +117,7 @@
           <p><em>Proof.</em> A simplicial isomorphism relabels the variables and identifies the defining ideals. Conversely, suppose given an algebra isomorphism. In Q<sub>K</sub> the ideal 𝔪 generated by the variables is nilpotent by Lemma 4, and its residue field is ℂ. Hence it is the unique maximal ideal. Since the algebra is generated in degree one, 𝔪<sup>d</sup> is the sum of its homogeneous components of degrees at least <i>d</i>. The maps from the degree-<i>d</i> components to 𝔪<sup>d</sup>/𝔪<sup>d+1</sup> therefore identify the graded algebra with its associated graded algebra. The same holds for <i>L</i>. Passing to associated graded algebras gives a graded isomorphism ψ : Q<sub>K</sub> → Q<sub>L</sub>.</p>
           <p>Let G<sub>K</sub> be the group of graded automorphisms. Restriction to degree one realizes it as a closed subgroup of the general linear group of that component. Indeed, the vanishing of the defining relations after linear substitution imposes polynomial equations on the matrix entries. An invertible substitution satisfying these equations induces a surjective endomorphism, hence an automorphism by finite dimensionality.</p>
           <p>Independent rescaling of the variables preserves the monomial ideal. Thus G<sub>K</sub> contains the full diagonal torus T<sub>K</sub>. Its centralizer in the ambient general linear group is diagonal, since the coordinate characters are distinct. In particular T<sub>K</sub> is maximal. The same argument applies to T<sub>L</sub>.</p>
-          <p>Both ψT<sub>K</sub>ψ⁻¹ and T<sub>L</sub> are maximal tori in the identity component of G<sub>L</sub>. By the <a href="#ref-borel">conjugacy theorem for maximal tori</a>, there is an element <i>g</i> of that component such that</p>
+          <p>Both ψT<sub>K</sub>ψ⁻¹ and T<sub>L</sub> are maximal tori of G<sub>L</sub>. Since each is connected and contains the identity, both lie in the identity component G<sub>L</sub>⁰. They remain maximal there, since any larger torus in G<sub>L</sub>⁰ would also be a larger torus in G<sub>L</sub>. By the <a href="#ref-borel">conjugacy theorem for maximal tori</a>, there is an element <i>g</i> of that component such that</p>
           <p class="equation">(gψ) T<sub>K</sub> (gψ)⁻¹ = T<sub>L</sub>.</p>
           <p>The common eigenlines in degree one are exactly the coordinate lines. Thus <i>g</i>ψ sends each variable class to a nonzero scalar multiple of a variable class, inducing a bijection σ of vertex sets. By multiplicativity and Lemma 4,</p>
           <p class="equation">S ∈ K ⇔ [x<sub>S</sub>] ≠ 0 ⇔ [x<sub>σ[S]</sub>] ≠ 0 ⇔ σ[S] ∈ L.</p>
@@ -123,20 +127,51 @@
           <p>Let Λ be any finite simplicial complex with Q<sub>Λ</sub> isomorphic to <i>E</i>. The preceding example ensures existence. Proposition 5 gives a simplicial isomorphism σ : <i>K</i> → Λ. Transporting τ along σ and applying Lemma 4 gives a basis of Q<sub>Λ</sub> indexed by the ordinal 2:</p>
           <p class="equation">i ↦ [x<sub>σ[τ(i)]</sub>].</p>
           <p>Normalize the isomorphism to <i>E</i> by sending the variable class at σ(<i>C</i>₄) to ε̄. The transported basis then has the form <i>b</i>₀ = [1], <i>b</i>₁ = ε̄. Its coordinates are the coefficients of the unique remainder on division by ε².</p>
-          <p>For a second family in the same vector space use the signs of §1.2. Put</p>
-          <p class="equation">v<sub>p</sub> = [1] + z(p)ε̄, &nbsp; p ∈ P.</p>
-          <p>There are unique indices <i>p</i>₊ and <i>p</i>₋ at which the sign is positive and negative, respectively. To express <i>c</i> + <i>d</i>ε̄ in this family, comparison in the preceding basis gives</p>
+          <p>For each line <i>p</i> ∈ <i>S</i>, use the sign obtained in <a href="#lines">§1.2</a> to define</p>
+          <p class="equation">v<sub>p</sub> = [1] + z(p)ε̄.</p>
+          <p>Suppose that <i>c</i> + <i>d</i>ε̄ is a linear combination of these vectors, with coefficients λ₊ and λ₋ at <i>L</i>₊ and <i>L</i>₋, respectively. Comparison in the basis (<i>b</i>₀, <i>b</i>₁) gives</p>
           <p class="equation">λ₊ + λ₋ = c, &nbsp; λ₊ − λ₋ = d.</p>
-          <p>Put δ = 1<sub>ℂ</sub> + 1<sub>ℂ</sub>. Since ℂ has characteristic zero, δ is invertible. The unique solution is λ₊ = (<i>c</i> + <i>d</i>)/δ and λ₋ = (<i>c</i> − <i>d</i>)/δ. This proves that the family indexed by <i>P</i> is a basis.</p>
+          <p>Put δ = 1<sub>ℂ</sub> + 1<sub>ℂ</sub>. Since ℂ has characteristic zero, δ is invertible. Adding and subtracting the equations leaves a single candidate for each coefficient:</p>
+          <p class="equation">λ<sub>p</sub> = (c + z(p)d) / δ.</p>
           <h3 id="discrete">1.6. Discrete complexes</h3>
-          <p>For a finite set <i>S</i>, let Disc(<i>S</i>) have as faces the empty set and the singletons of <i>S</i>. By Lemma 4 its algebra is ℂ ⊕ V<sub>S</sub>, where V<sub>S</sub> has the variable classes as a basis. Products of distinct variables vanish because no pair is a face. Squares vanish by definition. Thus</p>
+          <p>For a finite set <i>U</i>, let Disc(<i>U</i>) have as faces the empty set and the singletons of <i>U</i>. By Lemma 4 its algebra is ℂ ⊕ V<sub>U</sub>, where V<sub>U</sub> has the variable classes as a basis. Products of distinct variables vanish because no pair is a face. Squares vanish by definition. Thus</p>
           <p class="equation">(c, u)(d, v) = (cd, cv + du).</p>
-          <p>It follows that any linear isomorphism between two such ideals extends to an algebra isomorphism by fixing the scalars.</p>
+          <p>Every linear map between two such ideals therefore extends to a graded algebra homomorphism by fixing the scalars. In particular the graded automorphism group of the algebra of Disc(<i>U</i>) identifies with GL(V<sub>U</sub>).</p>
+          <h3 id="orthogonality">1.7. Orthogonality</h3>
+          <p>Write <i>x</i><sub>p</sub> and <i>y</i><sub>i</sub> for the variable classes in V<sub>S</sub> and V<sub>J</sub>, respectively. The coordinates of <i>v</i><sub>p</sub> in the basis (<i>b</i>₀, <i>b</i>₁) define a linear map Φ : V<sub>S</sub> → V<sub>J</sub> by</p>
+          <p class="equation">Φ(x<sub>p</sub>) = y₀ + z(p)y₁.</p>
+          <p>Both coefficients are nonzero. Applying the coefficient formula of <a href="#dual-numbers">§1.5</a> to <i>b</i>₀ and <i>b</i>₁ gives a map Ψ : V<sub>J</sub> → V<sub>S</sub> in the opposite direction:</p>
+          <p class="equation">Ψ(y₀) = δ⁻¹ ∑<sub>p∈S</sub> x<sub>p</sub>,<br>Ψ(y₁) = δ⁻¹ ∑<sub>p∈S</sub> z(p)x<sub>p</sub>.</p>
+          <p>In the indicated bases Φᵀ = δΨ. For <i>p</i>, <i>q</i> ∈ <i>S</i>, the corresponding entry of the first Gram matrix is</p>
+          <p class="equation">(ΦᵀΦ)<sub>pq</sub> = 1<sub>ℂ</sub> + z(p)z(q).</p>
+          <p>This equals δ when <i>p</i> = <i>q</i> and vanishes otherwise, since distinct lines in <i>S</i> have opposite signs. For the other Gram matrix, substitution of the signs gives</p>
+          <p class="equation">∑<sub>p∈S</sub> 1<sub>ℂ</sub> = ∑<sub>p∈S</sub> z(p)² = δ, &nbsp; ∑<sub>p∈S</sub> z(p) = 0.</p>
+          <p>These are the diagonal and off-diagonal entries of ΦΦᵀ, respectively. Hence</p>
+          <p class="equation">ΨΦ = id<sub>V<sub>S</sub></sub>, &nbsp; ΦΨ = id<sub>V<sub>J</sub></sub>.</p>
+          <p>It follows that the family (<i>v</i><sub>p</sub>) is a basis of <i>E</i> and that the proposed coefficients are its coordinates. By <a href="#discrete">§1.6</a>, Φ and Ψ extend to mutually inverse graded algebra homomorphisms between the algebras of Disc(<i>S</i>) and Disc(<i>J</i>). Only the vector space structure of <i>E</i> enters this extension.</p>
+          <h3 id="conjugators">1.8. Classification of conjugators</h3>
+          <p>Let T<sub>U</sub> denote the diagonal torus in GL(V<sub>U</sub>) relative to the variable classes. Consider the set</p>
+          <p class="equation">C(Φ) = {h ∈ GL(V<sub>J</sub>) : hΦT<sub>S</sub>Φ⁻¹h⁻¹ = T<sub>J</sub>}.</p>
+          <p>Apply the proof of Proposition 5 to the algebra isomorphism of <a href="#orthogonality">§1.7</a>. It is already graded and its degree-one part is Φ. The conjugacy theorem in the identity component of the target automorphism group supplies an element of C(Φ).</p>
+          <p>Left multiplication by T<sub>J</sub> preserves C(Φ). Denote its set of orbits by Orb(Φ), and write Bij(<i>S</i>, <i>J</i>) for the set of bijections from <i>S</i> to <i>J</i>.</p>
+          <p><strong>Classification.</strong> There is a bijection Orb(Φ) → Bij(<i>S</i>, <i>J</i>). Each orbit has a unique representative for which the composite with Φ sends each variable class to a variable class.</p>
+          <p><em>Proof.</em> For <i>h</i> ∈ C(Φ), the map <i>h</i>Φ carries the weight lines of T<sub>S</sub> to those of T<sub>J</sub>. It therefore determines a bijection σ<sub>h</sub> characterized by</p>
+          <p class="equation">hΦ(ℂx<sub>p</sub>) = ℂy<sub>σ<sub>h</sub>(p)</sub>.</p>
+          <p>Two elements <i>h</i> and <i>l</i> determine the same bijection precisely when <i>l</i><i>h</i>⁻¹ preserves each coordinate line of V<sub>J</sub>. This is equivalent to <i>l</i><i>h</i>⁻¹ ∈ T<sub>J</sub>, or T<sub>J</sub><i>h</i> = T<sub>J</sub><i>l</i>. The map on orbits is thus well defined and injective.</p>
+          <p>Conversely, given a bijection σ : <i>S</i> → <i>J</i>, let M<sub>σ</sub> send <i>x</i><sub>p</sub> to <i>y</i><sub>σ(p)</sub>. Then</p>
+          <p class="equation">h<sub>σ</sub> = M<sub>σ</sub>Ψ, &nbsp; h<sub>σ</sub>Φ = M<sub>σ</sub>.</p>
+          <p>Since M<sub>σ</sub> conjugates T<sub>S</sub> to T<sub>J</sub>, the element <i>h</i><sub>σ</sub> belongs to C(Φ) and induces σ. It is the unique normalized representative: multiplying <i>h</i>Φ = M<sub>σ</sub> on the right by Ψ forces <i>h</i> = M<sub>σ</sub>Ψ. ∎</p>
+          <h3 id="units">1.9. The sum of two units</h3>
           <p><strong>Theorem 6.</strong> 1 + 1 = 2.</p>
-          <p><em>Proof.</em> Form Disc(<i>P</i>) and Disc(2), with variables <i>x</i><sub>p</sub> and <i>y</i><sub>i</sub>, respectively. Identify V<sub>P</sub> and V<sub>2</sub> with the underlying vector space of <i>E</i> using the bases (<i>v</i><sub>p</sub>) and (<i>b</i><sub>i</sub>) of §1.5. The resulting change of basis is</p>
-          <p class="equation">[x<sub>p</sub>] ↦ [y₀] + z(p)[y₁].</p>
-          <p>Both coefficients are nonzero. This substitution extends to an isomorphism of the two discrete complex algebras by the multiplication formula above. The multiplication of <i>E</i> is not used in this extension.</p>
-          <p>Apply Proposition 5 to this isomorphism. After conjugation of the maximal tori, the resulting map on weight lines induces a bijection of the vertex sets of Disc(<i>P</i>) and Disc(2). These vertex sets are <i>P</i> and 2, respectively. Hence 1 + 1 = |<i>P</i>| = 2. ∎</p>
+          <p><em>Proof.</em> Put <i>P</i> = 1 ⊔ 1 and let ι₀, ι₁ : 1 → <i>P</i> be the canonical inclusions. Set <i>a</i> = ι₀(0) and <i>b</i> = ι₁(0). The assignments</p>
+          <p class="equation">α(a) = L₋, &nbsp; α(b) = L₊</p>
+          <p>define an injection α : <i>P</i> → <i>S</i>, since the lines are distinct. By <a href="#lines">§1.2</a> they exhaust <i>S</i>, so α is surjective. Let <i>A</i> : V<sub>P</sub> → V<sub>S</sub> be the induced relabelling of the variable classes. Then <i>A</i>T<sub>P</sub><i>A</i>⁻¹ = T<sub>S</sub>. Put</p>
+          <p class="equation">Φ<sub>P</sub> = ΦA, &nbsp; Ψ<sub>P</sub> = A⁻¹Ψ.</p>
+          <p>Substitution in the conjugacy equation gives C(Φ<sub>P</sub>) = C(Φ), with the same left action of T<sub>J</sub>. The classification of <a href="#conjugators">§1.8</a> now gives</p>
+          <p class="equation">Orb(Φ<sub>P</sub>) → Bij(P, J), &nbsp; T<sub>J</sub>h ↦ σ<sub>h</sub> ∘ α.</p>
+          <p>Its inverse sends a bijection ρ to the orbit of M<sub>ρ</sub>Ψ<sub>P</sub>, where M<sub>ρ</sub> sends the variable class at <i>p</i> to <i>y</i><sub>ρ(p)</sub>. This is the unique normalized representative of that orbit.</p>
+          <p>Since C(Φ) is nonempty, so is Bij(<i>P</i>, <i>J</i>). As <i>J</i> is the initial ordinal 2, we conclude that</p>
+          <p class="equation">1 + 1 = |P| = 2. ∎</p>
         </section>
         <section id="commutativity">
           <h2>2. Commutativity</h2>
