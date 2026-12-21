@@ -43,16 +43,21 @@
       <a href="#conjugacy">1.1. Conjugacy of maximal tori</a>
       <a href="#lines">1.2. Invariant lines</a>
       <a href="#matchings">1.3. Perfect matchings</a>
-      <a href="#reconstruction">1.4. Reconstruction</a>
-      <a href="#dual-numbers">1.5. The dual numbers</a>
-      <a href="#discrete">1.6. Discrete complexes</a>
-      <a href="#orthogonality">1.7. Orthogonality</a>
-      <a href="#conjugators">1.8. Classification of conjugators</a>
-      <a href="#units">1.9. The sum of two units</a>
+      <a href="#monomials">1.4. Monomial algebras</a>
+      <a href="#yoneda">1.5. The Yoneda lemma</a>
+      <a href="#decompositions">1.6. Invariant decompositions</a>
+      <a href="#reconstruction">1.7. Reconstruction</a>
+      <a href="#dual-numbers">1.8. The dual numbers</a>
+      <a href="#discrete">1.9. Discrete complexes</a>
+      <a href="#orthogonality">1.10. Orthogonality</a>
+      <a href="#conjugators">1.11. Classification of conjugators</a>
+      <a href="#units">1.12. The sum of two units</a>
       <a href="#commutativity">2. Commutativity</a>
       <a href="#representation">2.1. The permutation representation</a>
       <a href="#exchange">2.2. Exchange of summands</a>
       <a href="#zero">3. Addition of zero</a>
+      <a href="#stabilization">3.1. The Yoneda embedding</a>
+      <a href="#motives">3.2. Chow motives</a>
       <a href="#references">References</a>
     </nav>
     <main>
@@ -106,12 +111,44 @@
           <p><strong>Lemma 3.</strong> Let <i>M</i> be a perfect matching of a finite simple graph <i>G</i>. Form a graph H<sub>M</sub> whose vertices are the simple cycles alternating between edges in <i>M</i> and edges outside <i>M</i>. Distinct cycles are adjacent if they share a vertex. The perfect matchings of <i>G</i> are in bijection with the faces of the independence complex of H<sub>M</sub>.</p>
           <p><em>Proof.</em> For any perfect matching <i>N</i>, each vertex has degree zero or two in the symmetric difference <i>M</i> △ <i>N</i>. Its nontrivial components are disjoint alternating cycles, hence form an independent set in H<sub>M</sub>. Conversely, given such a set, exchange the matching and nonmatching edges on each of its cycles. Every vertex remains incident to exactly one chosen edge. Taking the symmetric difference with <i>M</i> again recovers the chosen cycles. ∎</p>
           <p>For the square with reference matching M₀, the only alternating cycle is the square itself, denoted by <i>C</i>₄. Thus the independence complex <i>K</i> has faces ∅ and {<i>C</i>₄}. The preceding maps give a bijection τ from the ordinal 2 to the faces of <i>K</i>, with τ(0) = ∅ and τ(1) = {<i>C</i>₄}.</p>
-          <h3 id="reconstruction">1.4. Reconstruction</h3>
+          <h3 id="monomials">1.4. Monomial algebras</h3>
           <p>Let <i>K</i> be a finite simplicial complex on its vertex set <i>V</i>. Thus <i>K</i> contains the empty face and every singleton in <i>V</i>, and is closed under passage to subsets. For <i>S</i> ⊆ <i>V</i>, write <i>x</i><sub>S</sub> for the product of the variables indexed by <i>S</i>, with empty product 1. Put</p>
           <p class="equation">Q<sub>K</sub> = ℂ[x<sub>v</sub> : v ∈ V] / (x<sub>v</sub>² : v ∈ V; x<sub>S</sub> : S ⊆ V, S ∉ K).</p>
           <p><strong>Lemma 4.</strong> The classes [<i>x</i><sub>S</sub>], for <i>S</i> ∈ <i>K</i>, form a basis of Q<sub>K</sub> over ℂ.</p>
           <p><em>Proof.</em> The defining ideal is spanned by the monomials divisible by one of its displayed generators. The remaining monomials are square-free and their supports contain no nonface. By downward closure these supports are precisely the faces of <i>K</i>. The assertion follows from the monomial basis of the polynomial ring. ∎</p>
           <p>In particular, the Hilbert series is ∑<sub>S∈K</sub> t<sup>|S|</sup>. For the independence complex of a conflict graph, evaluation at 1 gives the number of perfect matchings by Lemma 3.</p>
+          <h3 id="yoneda">1.5. The Yoneda lemma</h3>
+          <p>Let 𝒜 be a locally small category. We work in a larger universe for functor categories when necessary. For an object <i>U</i> write</p>
+          <p class="equation">Y<sub>U</sub> = Hom(−, U), &nbsp; H<sub>U</sub> = Hom(U, −).</p>
+          <p>For a functor <i>F</i> : 𝒜<sup>op</sup> → Set, the <a href="#ref-maclane">Yoneda lemma</a> identifies a natural transformation with its value on the identity:</p>
+          <p class="equation">Nat(Y<sub>U</sub>, F) ≅ F(U), &nbsp; η ↦ η<sub>U</sub>(id<sub>U</sub>).</p>
+          <p>Indeed, an element <i>t</i> of <i>F</i>(<i>U</i>) assigns to each arrow <i>u</i> : <i>X</i> → <i>U</i> the element <i>F</i>(<i>u</i>)(<i>t</i>). This assignment is natural since <i>F</i>(<i>f</i>)<i>F</i>(<i>u</i>) = <i>F</i>(<i>u</i>∘<i>f</i>). Evaluation at the identity recovers <i>t</i>. Conversely, naturality of η with respect to <i>u</i> recovers η from this value.</p>
+          <p>Taking <i>F</i> = Y<sub>V</sub> gives the fully faithful embedding <i>Y</i> by postcomposition. In particular, an isomorphism of representable functors lifts to an isomorphism of their representing objects: fullness lifts the inverse and faithfulness reflects the two composition identities. Applying the lemma in the opposite category gives the other variance:</p>
+          <p class="equation">Nat(H<sub>U</sub>, H<sub>X</sub>) ≅ Hom(X, U).</p>
+          <p>Here the arrow <i>u</i> : <i>X</i> → <i>U</i> corresponds to precomposition, sending <i>a</i> : <i>U</i> → <i>Z</i> to <i>a</i> ∘ <i>u</i>.</p>
+          <h3 id="decompositions">1.6. Invariant decompositions</h3>
+          <p>Take 𝒜 = FinSet. For a finite set <i>U</i>, let V<sub>U</sub> have coordinate lines L<sub>u</sub> = ℂe<sub>u</sub> indexed by <i>u</i> ∈ <i>U</i>, and let T<sub>U</sub> be the full diagonal torus. For each finite set <i>X</i>, let 𝒟<sub>U</sub>(<i>X</i>) consist of the internal direct sum decompositions</p>
+          <p class="equation">V<sub>U</sub> = ⨁<sub>x∈X</sub> W<sub>x</sub></p>
+          <p>into T<sub>U</sub>-stable subspaces. Zero summands are allowed. A map <i>f</i> : <i>X</i> → <i>Z</i> regroups the summands, assigning to <i>z</i> the sum over its fibre, with empty sum zero. Regrouping respects identities and composition.</p>
+          <p><strong>Representability.</strong> There is a natural isomorphism ρ<sub>U</sub> : 𝒟<sub>U</sub> → H<sub>U</sub>.</p>
+          <p><em>Proof.</em> Let <i>t</i><sub>u</sub> multiply coordinate <i>u</i> by 2 and fix the others. If <i>w</i> belongs to a stable subspace, so does (<i>t</i><sub>u</sub> − id)<i>w</i>, its component on L<sub>u</sub>. Thus each summand is a sum of coordinate lines. Each line lies in a unique summand. Assigning to <i>u</i> the label of that summand gives a map <i>U</i> → <i>X</i>. Conversely, a map <i>a</i> : <i>U</i> → <i>X</i> gives</p>
+          <p class="equation">W<sub>x</sub> = ⨁<sub>a(u)=x</sub> L<sub>u</sub>.</p>
+          <p>These operations are inverse, and regrouping along <i>f</i> corresponds to replacing <i>a</i> by <i>f</i> ∘ <i>a</i>. When <i>X</i> is empty, both sets are empty unless <i>U</i> is empty, in which case both are singletons. ∎</p>
+          <p>Suppose that a linear isomorphism <i>q</i> : V<sub>U</sub> → V<sub>V</sub> conjugates T<sub>U</sub> to T<sub>V</sub>. Pulling back the summands defines</p>
+          <p class="equation">θ<sup>q</sup> : 𝒟<sub>V</sub> → 𝒟<sub>U</sub>, &nbsp; (W<sub>x</sub>) ↦ (q⁻¹[W<sub>x</sub>]).</p>
+          <p>Conjugacy ensures stability, and the linear isomorphism preserves direct sums. Pullback commutes with regrouping, so this is a natural isomorphism with inverse given by direct image.</p>
+          <p><strong>Recovery of the index set.</strong> Write NatIso for the set of invertible natural transformations. We claim that</p>
+          <p class="equation">NatIso(𝒟<sub>V</sub>, 𝒟<sub>U</sub>) ≅ NatIso(Y<sub>U</sub>, Y<sub>V</sub>) ≅ Bij(U, V).</p>
+          <p><em>Proof.</em> First recover the generalized points of <i>U</i>. Representability and the covariant form of <a href="#yoneda">§1.5</a> give</p>
+          <p class="equation">κ<sub>U,X</sub> : Nat(𝒟<sub>U</sub>, H<sub>X</sub>) → Y<sub>U</sub>(X),<br>λ ↦ (λ ∘ ρ<sub>U</sub>⁻¹)<sub>U</sub>(id<sub>U</sub>).</p>
+          <p>The inverse sends <i>u</i> : <i>X</i> → <i>U</i> to λ<sup>u</sup>, which takes a decomposition, reads its labelling map via ρ<sub>U</sub>, and precomposes that map with <i>u</i>. This description is natural in <i>X</i>.</p>
+          <p>Given θ : 𝒟<sub>V</sub> ≅ 𝒟<sub>U</sub>, precomposition with θ therefore yields a natural isomorphism η<sup>θ</sup> : Y<sub>U</sub> ≅ Y<sub>V</sub> with components</p>
+          <p class="equation">η<sup>θ</sup><sub>X</sub>(u) = κ<sub>V,X</sub>(λ<sup>u</sup> ∘ θ).</p>
+          <p>Its inverse is induced by θ⁻¹. Full faithfulness now recovers a bijection σ<sub>θ</sub> : <i>U</i> → <i>V</i> by evaluating η<sup>θ</sup> at id<sub>U</sub>. In particular, η<sup>θ</sup><sub>X</sub>(<i>u</i>) = σ<sub>θ</sub> ∘ <i>u</i>.</p>
+          <p>To recover θ in turn, note that λ<sup>id<sub>U</sub></sup> = ρ<sub>U</sub>. Thus ρ<sub>U</sub> ∘ θ ∘ ρ<sub>V</sub>⁻¹ takes id<sub>V</sub> to σ<sub>θ</sub>. The covariant Yoneda lemma determines this entire transformation: it sends each <i>a</i> : <i>V</i> → <i>Z</i> to <i>a</i> ∘ σ<sub>θ</sub>. Conversely, this formula constructs θ from any bijection <i>U</i> → <i>V</i>, proving the claim. ∎</p>
+          <p>For θ = θ<sup>q</sup>, apply this description to the coordinate decomposition of V<sub>V</sub>, whose labelling map is id<sub>V</sub>. Writing σ<sub>q</sub> for the recovered bijection and L′<sub>v</sub> for the target coordinate lines, we obtain</p>
+          <p class="equation">σ<sub>q</sub>(u) = v ⇔ L<sub>u</sub> ⊆ q⁻¹[L′<sub>v</sub>] ⇔ q(L<sub>u</sub>) = L′<sub>v</sub>.</p>
+          <h3 id="reconstruction">1.7. Reconstruction</h3>
           <p>The following reconstruction result is a special case of the isomorphism theorem for monomial quotients of <a href="#ref-bruns">Bruns and Gubeladze</a>. We include the proof for completeness.</p>
           <p><strong>Proposition 5.</strong> Two finite simplicial complexes <i>K</i> and <i>L</i> are isomorphic if and only if Q<sub>K</sub> and Q<sub>L</sub> are isomorphic as ℂ-algebras.</p>
           <p><em>Proof.</em> A simplicial isomorphism relabels the variables and identifies the defining ideals. Conversely, suppose given an algebra isomorphism. In Q<sub>K</sub> the ideal 𝔪 generated by the variables is nilpotent by Lemma 4, and its residue field is ℂ. Hence it is the unique maximal ideal. Since the algebra is generated in degree one, 𝔪<sup>d</sup> is the sum of its homogeneous components of degrees at least <i>d</i>. The maps from the degree-<i>d</i> components to 𝔪<sup>d</sup>/𝔪<sup>d+1</sup> therefore identify the graded algebra with its associated graded algebra. The same holds for <i>L</i>. Passing to associated graded algebras gives a graded isomorphism ψ : Q<sub>K</sub> → Q<sub>L</sub>.</p>
@@ -119,10 +156,10 @@
           <p>Independent rescaling of the variables preserves the monomial ideal. Thus G<sub>K</sub> contains the full diagonal torus T<sub>K</sub>. Its centralizer in the ambient general linear group is diagonal, since the coordinate characters are distinct. In particular T<sub>K</sub> is maximal. The same argument applies to T<sub>L</sub>.</p>
           <p>Both ψT<sub>K</sub>ψ⁻¹ and T<sub>L</sub> are maximal tori of G<sub>L</sub>. Since each is connected and contains the identity, both lie in the identity component G<sub>L</sub>⁰. They remain maximal there, since any larger torus in G<sub>L</sub>⁰ would also be a larger torus in G<sub>L</sub>. By the <a href="#ref-borel">conjugacy theorem for maximal tori</a>, there is an element <i>g</i> of that component such that</p>
           <p class="equation">(gψ) T<sub>K</sub> (gψ)⁻¹ = T<sub>L</sub>.</p>
-          <p>The common eigenlines in degree one are exactly the coordinate lines. Thus <i>g</i>ψ sends each variable class to a nonzero scalar multiple of a variable class, inducing a bijection σ of vertex sets. By multiplicativity and Lemma 4,</p>
+          <p>Identify the degree-one components with the coordinate spaces on the respective vertex sets by Lemma 4. Apply <a href="#decompositions">§1.6</a> to the degree-one part of <i>g</i>ψ. The recovered bijection σ of vertex sets satisfies (gψ)([x<sub>v</sub>]) = c<sub>v</sub>[x<sub>σ(v)</sub>] for nonzero scalars c<sub>v</sub>. By multiplicativity and Lemma 4,</p>
           <p class="equation">S ∈ K ⇔ [x<sub>S</sub>] ≠ 0 ⇔ [x<sub>σ[S]</sub>] ≠ 0 ⇔ σ[S] ∈ L.</p>
           <p>Consequently σ is a simplicial isomorphism. ∎</p>
-          <h3 id="dual-numbers">1.5. The dual numbers</h3>
+          <h3 id="dual-numbers">1.8. The dual numbers</h3>
           <p>Let <i>E</i> = ℂ[ε]/(ε²) and denote the class of ε by ε̄. For the complex <i>K</i> of §1.3, sending the class of the variable indexed by the square to ε̄ identifies Q<sub>K</sub> with <i>E</i>.</p>
           <p>Let Λ be any finite simplicial complex with Q<sub>Λ</sub> isomorphic to <i>E</i>. The preceding example ensures existence. Proposition 5 gives a simplicial isomorphism σ : <i>K</i> → Λ. Transporting τ along σ and applying Lemma 4 gives a basis of Q<sub>Λ</sub> indexed by the ordinal 2:</p>
           <p class="equation">i ↦ [x<sub>σ[τ(i)]</sub>].</p>
@@ -133,14 +170,14 @@
           <p class="equation">λ₊ + λ₋ = c, &nbsp; λ₊ − λ₋ = d.</p>
           <p>Put δ = 1<sub>ℂ</sub> + 1<sub>ℂ</sub>. Since ℂ has characteristic zero, δ is invertible. Adding and subtracting the equations leaves a single candidate for each coefficient:</p>
           <p class="equation">λ<sub>p</sub> = (c + z(p)d) / δ.</p>
-          <h3 id="discrete">1.6. Discrete complexes</h3>
+          <h3 id="discrete">1.9. Discrete complexes</h3>
           <p>For a finite set <i>U</i>, let Disc(<i>U</i>) have as faces the empty set and the singletons of <i>U</i>. By Lemma 4 its algebra is ℂ ⊕ V<sub>U</sub>, where V<sub>U</sub> has the variable classes as a basis. Products of distinct variables vanish because no pair is a face. Squares vanish by definition. Thus</p>
           <p class="equation">(c, u)(d, v) = (cd, cv + du).</p>
           <p>Every linear map between two such ideals therefore extends to a graded algebra homomorphism by fixing the scalars. In particular the graded automorphism group of the algebra of Disc(<i>U</i>) identifies with GL(V<sub>U</sub>).</p>
-          <h3 id="orthogonality">1.7. Orthogonality</h3>
+          <h3 id="orthogonality">1.10. Orthogonality</h3>
           <p>Write <i>x</i><sub>p</sub> and <i>y</i><sub>i</sub> for the variable classes in V<sub>S</sub> and V<sub>J</sub>, respectively. The coordinates of <i>v</i><sub>p</sub> in the basis (<i>b</i>₀, <i>b</i>₁) define a linear map Φ : V<sub>S</sub> → V<sub>J</sub> by</p>
           <p class="equation">Φ(x<sub>p</sub>) = y₀ + z(p)y₁.</p>
-          <p>Both coefficients are nonzero. Applying the coefficient formula of <a href="#dual-numbers">§1.5</a> to <i>b</i>₀ and <i>b</i>₁ gives a map Ψ : V<sub>J</sub> → V<sub>S</sub> in the opposite direction:</p>
+          <p>Both coefficients are nonzero. Applying the coefficient formula of <a href="#dual-numbers">§1.8</a> to <i>b</i>₀ and <i>b</i>₁ gives a map Ψ : V<sub>J</sub> → V<sub>S</sub> in the opposite direction:</p>
           <p class="equation">Ψ(y₀) = δ⁻¹ ∑<sub>p∈S</sub> x<sub>p</sub>,<br>Ψ(y₁) = δ⁻¹ ∑<sub>p∈S</sub> z(p)x<sub>p</sub>.</p>
           <p>In the indicated bases Φᵀ = δΨ. For <i>p</i>, <i>q</i> ∈ <i>S</i>, the corresponding entry of the first Gram matrix is</p>
           <p class="equation">(ΦᵀΦ)<sub>pq</sub> = 1<sub>ℂ</sub> + z(p)z(q).</p>
@@ -148,20 +185,22 @@
           <p class="equation">∑<sub>p∈S</sub> 1<sub>ℂ</sub> = ∑<sub>p∈S</sub> z(p)² = δ, &nbsp; ∑<sub>p∈S</sub> z(p) = 0.</p>
           <p>These are the diagonal and off-diagonal entries of ΦΦᵀ, respectively. Hence</p>
           <p class="equation">ΨΦ = id<sub>V<sub>S</sub></sub>, &nbsp; ΦΨ = id<sub>V<sub>J</sub></sub>.</p>
-          <p>It follows that the family (<i>v</i><sub>p</sub>) is a basis of <i>E</i> and that the proposed coefficients are its coordinates. By <a href="#discrete">§1.6</a>, Φ and Ψ extend to mutually inverse graded algebra homomorphisms between the algebras of Disc(<i>S</i>) and Disc(<i>J</i>). Only the vector space structure of <i>E</i> enters this extension.</p>
-          <h3 id="conjugators">1.8. Classification of conjugators</h3>
+          <p>It follows that the family (<i>v</i><sub>p</sub>) is a basis of <i>E</i> and that the proposed coefficients are its coordinates. By <a href="#discrete">§1.9</a>, Φ and Ψ extend to mutually inverse graded algebra homomorphisms between the algebras of Disc(<i>S</i>) and Disc(<i>J</i>). Only the vector space structure of <i>E</i> enters this extension.</p>
+          <h3 id="conjugators">1.11. Classification of conjugators</h3>
           <p>Let T<sub>U</sub> denote the diagonal torus in GL(V<sub>U</sub>) relative to the variable classes. Consider the set</p>
           <p class="equation">C(Φ) = {h ∈ GL(V<sub>J</sub>) : hΦT<sub>S</sub>Φ⁻¹h⁻¹ = T<sub>J</sub>}.</p>
-          <p>Apply the proof of Proposition 5 to the algebra isomorphism of <a href="#orthogonality">§1.7</a>. It is already graded and its degree-one part is Φ. The conjugacy theorem in the identity component of the target automorphism group supplies an element of C(Φ).</p>
+          <p>Apply the proof of Proposition 5 to the algebra isomorphism of <a href="#orthogonality">§1.10</a>. It is already graded and its degree-one part is Φ. The conjugacy theorem in the identity component of the target automorphism group supplies an element of C(Φ).</p>
           <p>Left multiplication by T<sub>J</sub> preserves C(Φ). Denote its set of orbits by Orb(Φ), and write Bij(<i>S</i>, <i>J</i>) for the set of bijections from <i>S</i> to <i>J</i>.</p>
-          <p id="theorem-6"><strong>Theorem 6 (Classification of conjugators).</strong> There is a bijection Orb(Φ) → Bij(<i>S</i>, <i>J</i>). Each orbit has a unique representative for which the composite with Φ sends each variable class to a variable class.</p>
-          <p><em>Proof.</em> For <i>h</i> ∈ C(Φ), the map <i>h</i>Φ carries the weight lines of T<sub>S</sub> to those of T<sub>J</sub>. It therefore determines a bijection σ<sub>h</sub> characterized by</p>
+          <p id="theorem-6"><strong>Theorem 6 (Classification of conjugators).</strong> There are bijections</p>
+          <p class="equation">Orb(Φ) ≅ NatIso(𝒟<sub>J</sub>, 𝒟<sub>S</sub>)<br>≅ NatIso(Y<sub>S</sub>, Y<sub>J</sub>) ≅ Bij(S, J).</p>
+          <p>Each orbit has a unique representative for which the composite with Φ sends each variable class to a variable class.</p>
+          <p><em>Proof.</em> Assign to <i>h</i> ∈ C(Φ) the transformation θ<sup>hΦ</sup> of <a href="#decompositions">§1.6</a>. Multiplication of <i>h</i> on the left by an element of T<sub>J</sub> leaves the transformation unchanged, since each summand of a decomposition is T<sub>J</sub>-stable. Conversely, if <i>h</i> and <i>l</i> induce the same transformation, their pullbacks of the coordinate decomposition agree. Hence <i>l</i><i>h</i>⁻¹ preserves each coordinate line and belongs to T<sub>J</sub>. This proves injectivity on orbits.</p>
+          <p>The last two bijections follow from §1.6. The bijection σ<sub>h</sub> recovered from θ<sup>hΦ</sup> satisfies</p>
           <p class="equation">hΦ(ℂx<sub>p</sub>) = ℂy<sub>σ<sub>h</sub>(p)</sub>.</p>
-          <p>Two elements <i>h</i> and <i>l</i> determine the same bijection precisely when <i>l</i><i>h</i>⁻¹ preserves each coordinate line of V<sub>J</sub>. This is equivalent to <i>l</i><i>h</i>⁻¹ ∈ T<sub>J</sub>, or T<sub>J</sub><i>h</i> = T<sub>J</sub><i>l</i>. The map on orbits is thus well defined and injective.</p>
           <p>Conversely, given a bijection σ : <i>S</i> → <i>J</i>, let M<sub>σ</sub> send <i>x</i><sub>p</sub> to <i>y</i><sub>σ(p)</sub>. Then</p>
           <p class="equation">h<sub>σ</sub> = M<sub>σ</sub>Ψ, &nbsp; h<sub>σ</sub>Φ = M<sub>σ</sub>.</p>
-          <p>Since M<sub>σ</sub> conjugates T<sub>S</sub> to T<sub>J</sub>, the element <i>h</i><sub>σ</sub> belongs to C(Φ) and induces σ. It is the unique normalized representative: multiplying <i>h</i>Φ = M<sub>σ</sub> on the right by Ψ forces <i>h</i> = M<sub>σ</sub>Ψ. ∎</p>
-          <h3 id="units">1.9. The sum of two units</h3>
+          <p>Since M<sub>σ</sub> conjugates T<sub>S</sub> to T<sub>J</sub>, the element <i>h</i><sub>σ</sub> belongs to C(Φ) and induces σ. By the recovery result, every natural isomorphism in either description is thus attained. The representative is uniquely normalized: multiplying <i>h</i>Φ = M<sub>σ</sub> on the right by Ψ forces <i>h</i> = M<sub>σ</sub>Ψ. ∎</p>
+          <h3 id="units">1.12. The sum of two units</h3>
           <p><strong>Theorem 7.</strong> 1 + 1 = 2.</p>
           <p><em>Proof.</em> Put <i>P</i> = 1 ⊔ 1 and let ι₀, ι₁ : 1 → <i>P</i> be the canonical inclusions. Set <i>a</i> = ι₀(0) and <i>b</i> = ι₁(0). The assignments</p>
           <p class="equation">α(a) = L₋, &nbsp; α(b) = L₊</p>
@@ -192,21 +231,29 @@
         </section>
         <section id="zero">
           <h2>3. Addition of zero</h2>
+          <h3 id="stabilization">3.1. The Yoneda embedding</h3>
+          <p>Let 𝒜 be a locally small additive category. We use the embedding <i>Y</i> of <a href="#yoneda">§1.5</a>.</p>
           <p><strong>Lemma 9.</strong> An object <i>O</i> of an additive category is a zero object if and only if its identity is zero. In that case the zero endomorphism of every object <i>M</i> splits through <i>O</i>.</p>
           <p><em>Proof.</em> If the identity of <i>O</i> is zero, every morphism into <i>O</i> vanishes by postcomposition with this identity. Every morphism out of <i>O</i> vanishes by precomposition. Conversely, a zero object has only one endomorphism. The zero maps in opposite directions between <i>M</i> and <i>O</i> therefore compose to zero on <i>M</i> and to the identity on <i>O</i>. ∎</p>
           <p><strong>Proposition 10.</strong> For every object <i>M</i>, every zero object <i>O</i> and every nonnegative integer <i>n</i> in the setting of Lemma 9,</p>
           <p class="equation">M ⊕ O<sup>⊕n</sup> ≅ M.</p>
           <p><em>Proof.</em> Write <i>W</i> for the biproduct of copies of <i>O</i> indexed by <i>n</i>, with inclusions ι<sub>j</sub> and projections π<sub>j</sub>. By Lemma 9,</p>
           <p class="equation">id<sub>W</sub> = ∑<sub>j∈n</sub> ι<sub>j</sub> id<sub>O</sub> π<sub>j</sub> = 0.</p>
-          <p>This includes the empty biproduct. The inclusion ι of <i>M</i> into <i>M</i> ⊕ <i>W</i> and the projection π onto <i>M</i> satisfy πι = id<sub>M</sub> and ιπ = diag(id<sub>M</sub>, 0) = id<sub>M⊕W</sub>. ∎</p>
+          <p>This includes the empty biproduct. Thus <i>W</i> is a zero object. Put <i>N</i> = <i>M</i> ⊕ <i>W</i>. For every object <i>X</i>, the projections of the biproduct give</p>
+          <p class="equation">Hom(X, N) ≅ Hom(X, M) × ∏<sub>j∈n</sub> Hom(X, O).</p>
+          <p>The product on the right is a singleton, including when <i>n</i> = 0. Projection onto the first factor is therefore a bijection. Its inverse adjoins the family of zero maps. Both operations commute with precomposition in <i>X</i>, giving a natural isomorphism ξ : Y<sub>N</sub> ≅ Y<sub>M</sub>.</p>
+          <p>By full faithfulness, ξ and ξ⁻¹ lift to mutually inverse morphisms</p>
+          <p class="equation">π = ξ<sub>N</sub>(id<sub>N</sub>), &nbsp; ι = (ξ⁻¹)<sub>M</sub>(id<sub>M</sub>).</p>
+          <p>The formulas for the components identify π with the projection onto <i>M</i> and ι with its inclusion. Since <i>Y</i>(πι) = ξξ⁻¹ and <i>Y</i>(ιπ) = ξ⁻¹ξ, faithfulness gives πι = id<sub>M</sub> and ιπ = id<sub>N</sub>. In biproduct coordinates the latter identity reads ιπ = diag(id<sub>M</sub>, 0) = id<sub>M⊕W</sub>. ∎</p>
+          <h3 id="motives">3.2. Chow motives</h3>
           <p>We now work in the category of <a href="#ref-motives">Chow motives</a> over ℂ with rational coefficients. On <i>X</i> = Spec(ℂ) consider</p>
           <p class="equation">𝟙 = (X, Δ<sub>X</sub>, 0), &nbsp; 𝟘 = (X, 0, 0),</p>
           <p>where Δ<sub>X</sub> is the diagonal class. The zero correspondence is idempotent. In the idempotent completion the identity of a summand is its defining projector. Lemma 9 therefore identifies 𝟘 as a zero object.</p>
           <p><strong>Theorem 11.</strong> 1 + 0 = 1.</p>
-          <p><em>Proof.</em> Put R(<i>M</i>) = Hom(𝟙, <i>M</i>), with morphisms acting by postcomposition. We have R(𝟘) = 0 and</p>
+          <p><em>Proof.</em> Evaluate the Yoneda embedding at the unit motive. The resulting functor has underlying sets R(<i>M</i>) = Y<sub>M</sub>(𝟙) = Hom(𝟙, <i>M</i>). The rational linear structure comes from the category of Chow motives, in which postcomposition is ℚ-linear. We have R(𝟘) = 0 and</p>
           <p class="equation">R(𝟙) = End(𝟙) ≅ CH⁰(X ×<sub>ℂ</sub> X)<sub>ℚ</sub> ≅ ℚ,</p>
           <p>since the class of the point freely generates the Chow group in codimension zero. The projections identify R(𝟙 ⊕ 𝟘) with R(𝟙) ⊕ R(𝟘). The inverse sends a pair of morphisms to the sum of their composites with the corresponding inclusions.</p>
-          <p>Taking <i>n</i> = 1 in Proposition 10 gives 𝟙 ⊕ 𝟘 ≅ 𝟙. Postcomposition with this isomorphism preserves dimension. Using the basis consisting of the identity for R(𝟙) and the empty basis for R(𝟘), we obtain</p>
+          <p>Taking <i>n</i> = 1 in Proposition 10 gives 𝟙 ⊕ 𝟘 ≅ 𝟙. Applying R to π and ι gives mutually inverse ℚ-linear maps. Using the basis consisting of the identity for R(𝟙) and the empty basis for R(𝟘), we obtain</p>
           <p class="equation">1 + 0 = dim<sub>ℚ</sub> R(𝟙) + dim<sub>ℚ</sub> R(𝟘)<br>= dim<sub>ℚ</sub> R(𝟙 ⊕ 𝟘) = dim<sub>ℚ</sub> R(𝟙) = 1. ∎</p>
         </section>
         <section id="references">
@@ -214,6 +261,7 @@
           <ol class="refs">
             <li id="ref-borel">A. Borel, <a href="https://doi.org/10.1007/978-1-4612-0941-6"><cite>Linear Algebraic Groups</cite></a>, 2nd ed., Springer, 1991.</li>
             <li id="ref-bruns">W. Bruns and J. Gubeladze, <cite>Polytopes, Rings, and K-Theory</cite>, Springer, 2009, Chapter 5, <a href="https://doi.org/10.1007/b105283_5">Isomorphisms and automorphisms</a>.</li>
+            <li id="ref-maclane">S. Mac Lane, <cite>Categories for the Working Mathematician</cite>, 2nd ed., Springer, 1998, Chapter III, §2.</li>
             <li id="ref-milne">J. S. Milne, <cite>Étale Cohomology</cite>, Princeton University Press, 1980.</li>
             <li id="ref-motives">A. J. Scholl, <cite>Classical motives</cite>, in <cite>Motives</cite>, Proceedings of Symposia in Pure Mathematics 55, Part 1, American Mathematical Society, 1994, 163–187.</li>
           </ol>
