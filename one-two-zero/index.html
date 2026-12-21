@@ -119,7 +119,7 @@
           <p><em>Proof.</em> The defining ideal is spanned by the monomials divisible by one of its displayed generators. The remaining monomials are square-free and their supports contain no nonface. By downward closure these supports are precisely the faces of <i>K</i>. The assertion follows from the monomial basis of the polynomial ring. ∎</p>
           <p>In particular, the Hilbert series is ∑<sub>S∈K</sub> t<sup>|S|</sup>. For the independence complex of a conflict graph, evaluation at 1 gives the number of perfect matchings by Lemma 3.</p>
           <h3 id="yoneda">1.5. The Yoneda lemma</h3>
-          <p>Let 𝒜 be a locally small category. For essentially small categories, we take small skeletons when forming functor categories. For an object <i>U</i> write</p>
+          <p>Let 𝒜 be an essentially small category. When forming functor categories, we work with a small skeleton or, to retain specified objects, an equivalent small full subcategory containing them. For an object <i>U</i> write</p>
           <p class="equation">Y<sub>U</sub> = Hom(−, U), &nbsp; H<sub>U</sub> = Hom(U, −).</p>
           <p>For a functor <i>F</i> : 𝒜<sup>op</sup> → Set, the <a href="#ref-maclane">Yoneda lemma</a> identifies a natural transformation with its value on the identity:</p>
           <p class="equation">Nat(Y<sub>U</sub>, F) ≅ F(U), &nbsp; η ↦ η<sub>U</sub>(id<sub>U</sub>).</p>
@@ -207,16 +207,26 @@
           <p class="equation">h<sub>σ</sub> = M<sub>σ</sub>Ψ, &nbsp; h<sub>σ</sub>Φ = M<sub>σ</sub>.</p>
           <p>Since M<sub>σ</sub> conjugates T<sub>S</sub> to T<sub>J</sub>, the element <i>h</i><sub>σ</sub> belongs to C(Φ) and induces σ. By the recovery result, every natural isomorphism in either description is thus attained. The representative is uniquely normalized: multiplying <i>h</i>Φ = M<sub>σ</sub> on the right by Ψ forces <i>h</i> = M<sub>σ</sub>Ψ. ∎</p>
           <h3 id="units">1.12. The sum of two units</h3>
+          <p>Write 𝟙 for the terminal set 1. We shall recover the coproduct injections into <i>J</i> from the orbits of conjugators.</p>
+          <p><strong>Splitting of invariant decompositions.</strong> There is a natural isomorphism</p>
+          <p class="equation">χ : 𝒟<sub>S</sub> ≅ 𝒟<sub>𝟙</sub> × 𝒟<sub>𝟙</sub>.</p>
+          <p><em>Proof.</em> By <a href="#lines">§1.2</a>, the coordinate lines of V<sub>S</sub> are E₋ = ℂx<sub>L₋</sub> and E₊ = ℂx<sub>L₊</sub>. Identify each with V<sub>𝟙</sub> by sending its indicated generator to e₀. By <a href="#decompositions">§1.6</a>, each summand of a T<sub>S</sub>-stable decomposition splits as</p>
+          <p class="equation">W<sub>x</sub> = (W<sub>x</sub> ∩ E₋) ⊕ (W<sub>x</sub> ∩ E₊).</p>
+          <p>The two families of intersections decompose the respective lines. Conversely, taking direct sums at each label recovers the original decomposition. The splitting commutes with regrouping along any map <i>f</i> : <i>X</i> → <i>Z</i>, since for either line <i>E</i> we have</p>
+          <p class="equation">(⨁<sub>f(x)=z</sub> W<sub>x</sub>) ∩ E = ⨁<sub>f(x)=z</sub> (W<sub>x</sub> ∩ E),</p>
+          <p>including when the fibre is empty. ∎</p>
+          <p><strong>Classification of coproduct structures.</strong> Let Cop(<i>J</i>) be the set of ordered pairs of arrows ι₋, ι₊ : 𝟙 → <i>J</i> exhibiting <i>J</i> as a coproduct of two copies of 𝟙. There are bijections</p>
+          <p class="equation">Orb(Φ) ≅ NatIso(H<sub>J</sub>, H<sub>𝟙</sub> × H<sub>𝟙</sub>) ≅ Cop(J).</p>
+          <p><em>Proof.</em> For the first bijection, compose the natural isomorphism attached to an orbit T<sub>J</sub><i>h</i> by <a href="#theorem-6">Theorem 6</a> with the fixed isomorphisms of §1.6 and the splitting above:</p>
+          <p class="equation">β<sub>h</sub> = (ρ<sub>𝟙</sub> × ρ<sub>𝟙</sub>) ∘ χ ∘ θ<sup>hΦ</sup> ∘ ρ<sub>J</sub>⁻¹.</p>
+          <p>For the second, let β be any such natural isomorphism. Apply the <a href="#yoneda">Yoneda lemma</a> to its two projections. The arrows</p>
+          <p class="equation">ι₋ = (pr₋ ∘ β)<sub>J</sub>(id<sub>J</sub>), &nbsp; ι₊ = (pr₊ ∘ β)<sub>J</sub>(id<sub>J</sub>)</p>
+          <p>then satisfy, for every finite set <i>X</i> and every <i>f</i> : <i>J</i> → <i>X</i>,</p>
+          <p class="equation">β<sub>X</sub>(f) = (f ∘ ι₋, f ∘ ι₊).</p>
+          <p>Bijectivity of β<sub>X</sub> for every <i>X</i> is precisely the universal property of the coproduct. Conversely, each pair in Cop(<i>J</i>) defines a natural isomorphism by this formula: naturality follows from associativity of composition. Evaluation at the identity recovers the pair. ∎</p>
           <p><strong>Theorem 7.</strong> 1 + 1 = 2.</p>
-          <p><em>Proof.</em> Put <i>P</i> = 1 ⊔ 1 and let ι₀, ι₁ : 1 → <i>P</i> be the canonical inclusions. Set <i>a</i> = ι₀(0) and <i>b</i> = ι₁(0). The assignments</p>
-          <p class="equation">α(a) = L₋, &nbsp; α(b) = L₊</p>
-          <p>define an injection α : <i>P</i> → <i>S</i>, since the lines are distinct. By <a href="#lines">§1.2</a> they exhaust <i>S</i>, so α is surjective. Let <i>A</i> : V<sub>P</sub> → V<sub>S</sub> be the induced relabelling of the variable classes. Then <i>A</i>T<sub>P</sub><i>A</i>⁻¹ = T<sub>S</sub>. Put</p>
-          <p class="equation">Φ<sub>P</sub> = ΦA, &nbsp; Ψ<sub>P</sub> = A⁻¹Ψ.</p>
-          <p>Substitution in the conjugacy equation gives C(Φ<sub>P</sub>) = C(Φ), with the same left action of T<sub>J</sub>. <a href="#theorem-6">Theorem 6</a> now gives</p>
-          <p class="equation">Orb(Φ<sub>P</sub>) → Bij(P, J), &nbsp; T<sub>J</sub>h ↦ σ<sub>h</sub> ∘ α.</p>
-          <p>Its inverse sends a bijection ρ to the orbit of M<sub>ρ</sub>Ψ<sub>P</sub>, where M<sub>ρ</sub> sends the variable class at <i>p</i> to <i>y</i><sub>ρ(p)</sub>. This is the unique normalized representative of that orbit.</p>
-          <p>Since C(Φ) is nonempty, so is Bij(<i>P</i>, <i>J</i>). As <i>J</i> is the initial ordinal 2, we conclude that</p>
-          <p class="equation">1 + 1 = |P| = 2. ∎</p>
+          <p><em>Proof.</em> By <a href="#conjugators">§1.11</a>, C(Φ) is nonempty. Hence Orb(Φ) is nonempty, and so is Cop(<i>J</i>). By uniqueness of coproducts up to isomorphism, <i>J</i> ≅ 𝟙 ⊔ 𝟙. Since <i>J</i> is the initial ordinal 2, we obtain</p>
+          <p class="equation">1 + 1 = |J| = 2. ∎</p>
         </section>
         <section id="commutativity">
           <h2>2. Commutativity</h2>
@@ -238,7 +248,7 @@
         <section id="zero">
           <h2>3. Addition of zero</h2>
           <h3 id="stabilization">3.1. The Yoneda embedding</h3>
-          <p>Let 𝒜 be a locally small additive category. We use the embedding <i>Y</i> of <a href="#yoneda">§1.5</a>.</p>
+          <p>Let 𝒜 be an essentially small additive category. We use the embedding <i>Y</i> of <a href="#yoneda">§1.5</a>.</p>
           <p><strong>Lemma 9.</strong> An object <i>O</i> of an additive category is a zero object if and only if its identity is zero. In that case the zero endomorphism of every object <i>M</i> splits through <i>O</i>.</p>
           <p><em>Proof.</em> If the identity of <i>O</i> is zero, every morphism into <i>O</i> vanishes by postcomposition with this identity. Every morphism out of <i>O</i> vanishes by precomposition. Conversely, a zero object has only one endomorphism. The zero maps in opposite directions between <i>M</i> and <i>O</i> therefore compose to zero on <i>M</i> and to the identity on <i>O</i>. ∎</p>
           <p><strong>Proposition 10.</strong> For every object <i>M</i>, every zero object <i>O</i> and every nonnegative integer <i>n</i> in the setting of Lemma 9,</p>
