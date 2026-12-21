@@ -41,6 +41,10 @@
       <a href="#addition">1. Addition of units</a>
       <a href="#conjugacy">1.1. Conjugacy of maximal tori</a>
       <a href="#lines">1.2. Invariant lines</a>
+      <a href="#matchings">1.3. Perfect matchings</a>
+      <a href="#reconstruction">1.4. Reconstruction</a>
+      <a href="#dual-numbers">1.5. The dual numbers</a>
+      <a href="#discrete">1.6. Discrete complexes</a>
       <a href="#commutativity">2. Commutativity</a>
       <a href="#representation">2.1. The permutation representation</a>
       <a href="#exchange">2.2. Exchange of summands</a>
@@ -82,27 +86,69 @@
           <p class="equation">(1 − r)p + q = rq + (1 − r)s,</p>
           <p>or equivalently <i>q</i> = <i>s</i> − <i>p</i>. Thus <i>T</i> is the centralizer of <i>t</i> in <i>B</i>. Every torus containing <i>T</i> lies in this centralizer, proving maximality.</p>
           <p>For a subgroup <i>H</i> of <i>B</i>(<i>k</i>), let Fix(<i>H</i>) denote the set of lines stable under every element of <i>H</i>. Write ℓ(<i>x</i>, <i>y</i>) for the line spanned by a nonzero vector (<i>x</i>, <i>y</i>).</p>
-          <p><strong>Theorem 3.</strong> 1 + 1 = 2.</p>
-          <p><em>Proof.</em> Define α : <i>P</i> → Fix(<i>T</i>(<i>k</i>)) by</p>
-          <p class="equation">(0, 0) ↦ ℓ(1, 0), &nbsp; (1, 0) ↦ ℓ(1, 1).</p>
-          <p>The displayed lines are distinct and stable by the formula for the action. Every line other than ℓ(1, 0) has a unique representative (<i>x</i>, 1). Stability under <i>t</i> forces <i>r</i>(<i>x</i> − 1) + 1 = <i>x</i>, whence <i>x</i> = 1. Thus α is bijective.</p>
-          <p>For <i>D</i>(<i>k</i>), both coordinate axes are stable. Applying diag(<i>r</i>, 1) to a normalized representative gives <i>rx</i> = <i>x</i>, whence <i>x</i> = 0. We therefore have a bijection β : Fix(<i>D</i>(<i>k</i>)) → 2 given by</p>
-          <p class="equation">ℓ(1, 0) ↦ 0, &nbsp; ℓ(0, 1) ↦ 1.</p>
-          <p>By Proposition 2 there is a shear <i>g</i> conjugating <i>T</i> to <i>D</i>. It is not the identity since <i>t</i> is nondiagonal. For each <i>T</i>(<i>k</i>)-stable line <i>L</i> we have</p>
-          <p class="equation">D(k)gL = gT(k)L = gL.</p>
-          <p>Consequently γ : <i>L</i> ↦ <i>gL</i> carries Fix(<i>T</i>(<i>k</i>)) bijectively onto Fix(<i>D</i>(<i>k</i>)), with inverse induced by <i>g</i>⁻¹. The composite β ∘ γ ∘ α is a bijection from <i>P</i> to 2. Taking cardinalities gives 1 + 1 = 2. ∎</p>
+          <p>Put <i>a</i> = (0, 0) and <i>b</i> = (1, 0) in <i>P</i>. The rule</p>
+          <p class="equation">α(a) = ℓ(1, 0), &nbsp; α(b) = ℓ(1, 1)</p>
+          <p>defines an injection into Fix(<i>T</i>(<i>k</i>)): the lines are distinct, and the formula for the action shows that each is stable.</p>
+          <p>We classify the lines stable under <i>D</i>(<i>k</i>). Both axes are stable. Every line other than ℓ(1, 0) has a unique representative (<i>x</i>, 1). Stability under diag(<i>r</i>, 1) forces <i>rx</i> = <i>x</i>, hence <i>x</i> = 0.</p>
+          <p>Proposition 2 applied to <i>t</i> gives the parameter (1 − <i>r</i>)/(<i>r</i> − 1) = −1. The resulting shear <i>g</i>(<i>x</i>, <i>y</i>) = (<i>x</i> − <i>y</i>, <i>y</i>) induces a bijection γ : Fix(<i>T</i>(<i>k</i>)) → Fix(<i>D</i>(<i>k</i>)), since <i>D</i>(<i>k</i>)<i>gL</i> = <i>gT</i>(<i>k</i>)<i>L</i> and the inverse is induced by <i>g</i>⁻¹. Now</p>
+          <p class="equation">γα(a) = ℓ(1, 0), &nbsp; γα(b) = ℓ(0, 1).</p>
+          <p>These images exhaust the stable lines of the diagonal subgroup. It follows that α is surjective.</p>
+          <p>Associate to each axis the real coordinate projector onto the corresponding axis of ℝ². This uses the coordinate labels alone. The resulting matrices are exactly the diagonal idempotents of trace one: each diagonal entry is zero or one, and precisely one is nonzero. The map diag(<i>p</i>, <i>q</i>) ↦ <i>q</i> − <i>p</i> sends these projectors bijectively to the real roots of <i>z</i>² = 1, by the factorization (<i>z</i> − 1)(<i>z</i> + 1) = 0. Composing with γα gives a bijection</p>
+          <p class="equation">z : P → {t ∈ ℝ : t² = 1}.</p>
+          <h3 id="matchings">1.3. Perfect matchings</h3>
+          <p>Consider a square with vertices <i>A</i>, <i>B</i>, <i>C</i>, <i>D</i> in cyclic order. Let <i>U</i> = {<i>B</i>, <i>D</i>} be the neighbours of <i>A</i> and let <i>s</i> exchange them. Label the identity permutation by 0 and <i>s</i> by 1. Evaluation at <i>B</i> identifies the permutation group of <i>U</i> with <i>U</i>, since the image of <i>B</i> determines the remaining image. Testing whether the result equals <i>D</i> identifies <i>U</i> with the truth values ⊥ and ⊤.</p>
+          <p>On an even cycle of length 2<i>n</i>, with <i>n</i> ≥ 2, the truth values select the first or second neighbour of a fixed vertex, respectively. Once its matching edge is chosen, the remaining path admits a unique perfect matching, forced successively from an endpoint. On the square, ⊥ and ⊤ select, respectively,</p>
+          <p class="equation">M₀ = {AB, CD}, &nbsp; M₁ = {AD, BC}.</p>
+          <p><strong>Lemma 3.</strong> Let <i>M</i> be a perfect matching of a finite simple graph <i>G</i>. Form a graph H<sub>M</sub> whose vertices are the simple cycles alternating between edges in <i>M</i> and edges outside <i>M</i>. Distinct cycles are adjacent if they share a vertex. The perfect matchings of <i>G</i> are in bijection with the faces of the independence complex of H<sub>M</sub>.</p>
+          <p><em>Proof.</em> For any perfect matching <i>N</i>, each vertex has degree zero or two in the symmetric difference <i>M</i> △ <i>N</i>. Its nontrivial components are disjoint alternating cycles, hence form an independent set in H<sub>M</sub>. Conversely, given such a set, exchange the matching and nonmatching edges on each of its cycles. Every vertex remains incident to exactly one chosen edge. Taking the symmetric difference with <i>M</i> again recovers the chosen cycles. ∎</p>
+          <p>For the square with reference matching M₀, the only alternating cycle is the square itself, denoted by <i>C</i>₄. Thus the independence complex <i>K</i> has faces ∅ and {<i>C</i>₄}. The preceding maps give a bijection τ from the ordinal 2 to the faces of <i>K</i>, with τ(0) = ∅ and τ(1) = {<i>C</i>₄}.</p>
+          <h3 id="reconstruction">1.4. Reconstruction</h3>
+          <p>Let <i>K</i> be a finite simplicial complex on its vertex set <i>V</i>. Thus <i>K</i> contains the empty face and every singleton in <i>V</i>, and is closed under passage to subsets. For <i>S</i> ⊆ <i>V</i>, write <i>x</i><sub>S</sub> for the product of the variables indexed by <i>S</i>, with empty product 1. Put</p>
+          <p class="equation">Q<sub>K</sub> = ℂ[x<sub>v</sub> : v ∈ V] / (x<sub>v</sub>² : v ∈ V; x<sub>S</sub> : S ⊆ V, S ∉ K).</p>
+          <p><strong>Lemma 4.</strong> The classes [<i>x</i><sub>S</sub>], for <i>S</i> ∈ <i>K</i>, form a basis of Q<sub>K</sub> over ℂ.</p>
+          <p><em>Proof.</em> The defining ideal is spanned by the monomials divisible by one of its displayed generators. The remaining monomials are square-free and their supports contain no nonface. By downward closure these supports are precisely the faces of <i>K</i>. The assertion follows from the monomial basis of the polynomial ring. ∎</p>
+          <p>In particular, the Hilbert series is ∑<sub>S∈K</sub> t<sup>|S|</sup>. For the independence complex of a conflict graph, evaluation at 1 gives the number of perfect matchings by Lemma 3.</p>
+          <p>The following reconstruction result is a special case of the isomorphism theorem for monomial quotients of <a href="#ref-bruns">Bruns and Gubeladze</a>. We include the proof for completeness.</p>
+          <p><strong>Proposition 5.</strong> Two finite simplicial complexes <i>K</i> and <i>L</i> are isomorphic if and only if Q<sub>K</sub> and Q<sub>L</sub> are isomorphic as ℂ-algebras.</p>
+          <p><em>Proof.</em> A simplicial isomorphism relabels the variables and identifies the defining ideals. Conversely, suppose given an algebra isomorphism. In Q<sub>K</sub> the ideal 𝔪 generated by the variables is nilpotent by Lemma 4, and its residue field is ℂ. Hence it is the unique maximal ideal. Since the algebra is generated in degree one, 𝔪<sup>d</sup> is the sum of its homogeneous components of degrees at least <i>d</i>. The maps from the degree-<i>d</i> components to 𝔪<sup>d</sup>/𝔪<sup>d+1</sup> therefore identify the graded algebra with its associated graded algebra. The same holds for <i>L</i>. Passing to associated graded algebras gives a graded isomorphism ψ : Q<sub>K</sub> → Q<sub>L</sub>.</p>
+          <p>Let G<sub>K</sub> be the group of graded automorphisms. Restriction to degree one realizes it as a closed subgroup of the general linear group of that component. Indeed, the vanishing of the defining relations after linear substitution imposes polynomial equations on the matrix entries. An invertible substitution satisfying these equations induces a surjective endomorphism, hence an automorphism by finite dimensionality.</p>
+          <p>Independent rescaling of the variables preserves the monomial ideal. Thus G<sub>K</sub> contains the full diagonal torus T<sub>K</sub>. Its centralizer in the ambient general linear group is diagonal, since the coordinate characters are distinct. In particular T<sub>K</sub> is maximal. The same argument applies to T<sub>L</sub>.</p>
+          <p>Both ψT<sub>K</sub>ψ⁻¹ and T<sub>L</sub> are maximal tori in the identity component of G<sub>L</sub>. By the <a href="#ref-borel">conjugacy theorem for maximal tori</a>, there is an element <i>g</i> of that component such that</p>
+          <p class="equation">(gψ) T<sub>K</sub> (gψ)⁻¹ = T<sub>L</sub>.</p>
+          <p>The common eigenlines in degree one are exactly the coordinate lines. Thus <i>g</i>ψ sends each variable class to a nonzero scalar multiple of a variable class, inducing a bijection σ of vertex sets. By multiplicativity and Lemma 4,</p>
+          <p class="equation">S ∈ K ⇔ [x<sub>S</sub>] ≠ 0 ⇔ [x<sub>σ[S]</sub>] ≠ 0 ⇔ σ[S] ∈ L.</p>
+          <p>Consequently σ is a simplicial isomorphism. ∎</p>
+          <h3 id="dual-numbers">1.5. The dual numbers</h3>
+          <p>Let <i>E</i> = ℂ[ε]/(ε²) and denote the class of ε by ε̄. For the complex <i>K</i> of §1.3, sending the class of the variable indexed by the square to ε̄ identifies Q<sub>K</sub> with <i>E</i>.</p>
+          <p>Let Λ be any finite simplicial complex with Q<sub>Λ</sub> isomorphic to <i>E</i>. The preceding example ensures existence. Proposition 5 gives a simplicial isomorphism σ : <i>K</i> → Λ. Transporting τ along σ and applying Lemma 4 gives a basis of Q<sub>Λ</sub> indexed by the ordinal 2:</p>
+          <p class="equation">i ↦ [x<sub>σ[τ(i)]</sub>].</p>
+          <p>Normalize the isomorphism to <i>E</i> by sending the variable class at σ(<i>C</i>₄) to ε̄. The transported basis then has the form <i>b</i>₀ = [1], <i>b</i>₁ = ε̄. Its coordinates are the coefficients of the unique remainder on division by ε².</p>
+          <p>For a second family in the same vector space use the signs of §1.2. Put</p>
+          <p class="equation">v<sub>p</sub> = [1] + z(p)ε̄, &nbsp; p ∈ P.</p>
+          <p>There are unique indices <i>p</i>₊ and <i>p</i>₋ at which the sign is positive and negative, respectively. To express <i>c</i> + <i>d</i>ε̄ in this family, comparison in the preceding basis gives</p>
+          <p class="equation">λ₊ + λ₋ = c, &nbsp; λ₊ − λ₋ = d.</p>
+          <p>Put δ = 1<sub>ℂ</sub> + 1<sub>ℂ</sub>. Since ℂ has characteristic zero, δ is invertible. The unique solution is λ₊ = (<i>c</i> + <i>d</i>)/δ and λ₋ = (<i>c</i> − <i>d</i>)/δ. This proves that the family indexed by <i>P</i> is a basis.</p>
+          <h3 id="discrete">1.6. Discrete complexes</h3>
+          <p>For a finite set <i>S</i>, let Disc(<i>S</i>) have as faces the empty set and the singletons of <i>S</i>. By Lemma 4 its algebra is ℂ ⊕ V<sub>S</sub>, where V<sub>S</sub> has the variable classes as a basis. Products of distinct variables vanish because no pair is a face. Squares vanish by definition. Thus</p>
+          <p class="equation">(c, u)(d, v) = (cd, cv + du).</p>
+          <p>It follows that any linear isomorphism between two such ideals extends to an algebra isomorphism by fixing the scalars.</p>
+          <p><strong>Theorem 6.</strong> 1 + 1 = 2.</p>
+          <p><em>Proof.</em> Form Disc(<i>P</i>) and Disc(2), with variables <i>x</i><sub>p</sub> and <i>y</i><sub>i</sub>, respectively. Identify V<sub>P</sub> and V<sub>2</sub> with the underlying vector space of <i>E</i> using the bases (<i>v</i><sub>p</sub>) and (<i>b</i><sub>i</sub>) of §1.5. The resulting change of basis is</p>
+          <p class="equation">[x<sub>p</sub>] ↦ [y₀] + z(p)[y₁].</p>
+          <p>Both coefficients are nonzero. This substitution extends to an isomorphism of the two discrete complex algebras by the multiplication formula above. The multiplication of <i>E</i> is not used in this extension.</p>
+          <p>Apply Proposition 5 to this isomorphism. After conjugation of the maximal tori, the resulting map on weight lines induces a bijection of the vertex sets of Disc(<i>P</i>) and Disc(2). These vertex sets are <i>P</i> and 2, respectively. Hence 1 + 1 = |<i>P</i>| = 2. ∎</p>
         </section>
         <section id="commutativity">
           <h2>2. Commutativity</h2>
           <p>For finite-dimensional vector spaces over a common field, we use the identity</p>
           <p class="equation">dim(U ⊕ V) = dim U + dim V.</p>
           <p>Indeed, the canonical inclusions transport bases of the two summands to a family indexed by the disjoint union of their index sets. The projections show that this family spans and is linearly independent.</p>
-          <p>Fix a prime ℓ and put <i>E</i> = ℚ<sub>ℓ</sub>. For a complex scheme <i>Z</i> write H(<i>Z</i>) = H⁰<sub>ét</sub>(<i>Z</i>, <i>E</i>) and ν(<i>Z</i>) = dim<sub>E</sub> H(<i>Z</i>) when finite. Let <i>X</i> and <i>Y</i> be separately labelled copies of Spec(ℂ). The <a href="#ref-milne">degree-zero étale cohomology</a> of each geometric point has the constant section 1 as a basis. Thus ν(<i>X</i>) = ν(<i>Y</i>) = 1. On a disjoint union, restriction to the open and closed components identifies cohomology with the direct sum of their cohomologies. The inverse glues the sections.</p>
+          <p>Fix a prime ℓ and put <i>E</i> = ℚ<sub>ℓ</sub>. For a complex scheme <i>Z</i> write H(<i>Z</i>) = H⁰<sub>ét</sub>(<i>Z</i>, <i>E</i>) and ν(<i>Z</i>) = dim<sub>E</sub> H(<i>Z</i>) when finite. Let <i>X</i> and <i>Y</i> be separately labelled copies of Spec(ℂ). The <a href="#ref-milne">degree-zero étale cohomology</a> of each geometric point has the constant section 1 as a basis. Thus ν(<i>X</i>) = ν(<i>Y</i>) = 1. On a finite disjoint union, restriction to the open and closed components identifies cohomology with the direct sum of their cohomologies. The inverse glues the sections.</p>
           <h3 id="representation">2.1. The permutation representation</h3>
           <p>Let <i>a</i> be the action of S₂ on <i>Z</i> = Spec(ℂ) ⊔ Spec(ℂ) by permutation of the components. Put ρ(<i>g</i>) = H(<i>a</i>(<i>g</i>⁻¹)). Contravariance gives ρ(<i>gh</i>) = ρ(<i>g</i>)ρ(<i>h</i>). In restriction coordinates the transposition <i>s</i> exchanges the two entries.</p>
           <p>The vectors (1, 1) and (1, −1) span the trivial and sign representations, respectively. Their determinant is −2, nonzero in ℚ<sub>ℓ</sub> also for ℓ = 2. Hence ρ ≅ 𝟙 ⊕ sgn. In this basis ρ(<i>s</i>) has matrix <i>J</i> = diag(1, −1).</p>
           <h3 id="exchange">2.2. Exchange of summands</h3>
-          <p><strong>Theorem 4.</strong> ν(<i>X</i>) + ν(<i>Y</i>) = ν(<i>Y</i>) + ν(<i>X</i>).</p>
+          <p><strong>Theorem 7.</strong> ν(<i>X</i>) + ν(<i>Y</i>) = ν(<i>Y</i>) + ν(<i>X</i>).</p>
           <p><em>Proof.</em> Let σ : <i>X</i> ⊔ <i>Y</i> → <i>Y</i> ⊔ <i>X</i> exchange the positions of the summands. Let <i>i</i> and <i>j</i> identify the source and target, respectively, with <i>Z</i> in the indicated order. Then <i>j</i>σ = <i>a</i>(<i>s</i>)<i>i</i>. In the eigenbasis of §2.1, contravariance gives</p>
           <p class="equation">σ* = H(i) J H(j)⁻¹.</p>
           <p>Since <i>J</i>² is the identity, H(<i>j</i>) <i>J</i> H(<i>i</i>)⁻¹ is a two-sided inverse. Restricting to the components and taking dimensions gives</p>
@@ -111,27 +157,28 @@
         </section>
         <section id="zero">
           <h2>3. Addition of zero</h2>
-          <p><strong>Lemma 5.</strong> An object <i>O</i> of an additive category is a zero object if and only if its identity is zero. In that case the zero endomorphism of every object <i>M</i> splits through <i>O</i>.</p>
+          <p><strong>Lemma 8.</strong> An object <i>O</i> of an additive category is a zero object if and only if its identity is zero. In that case the zero endomorphism of every object <i>M</i> splits through <i>O</i>.</p>
           <p><em>Proof.</em> If the identity of <i>O</i> is zero, every morphism into <i>O</i> vanishes by postcomposition with this identity. Every morphism out of <i>O</i> vanishes by precomposition. Conversely, a zero object has only one endomorphism. The zero maps in opposite directions between <i>M</i> and <i>O</i> therefore compose to zero on <i>M</i> and to the identity on <i>O</i>. ∎</p>
-          <p><strong>Proposition 6.</strong> For every object <i>M</i>, every zero object <i>O</i> and every nonnegative integer <i>n</i> in the setting of Lemma 5,</p>
+          <p><strong>Proposition 9.</strong> For every object <i>M</i>, every zero object <i>O</i> and every nonnegative integer <i>n</i> in the setting of Lemma 8,</p>
           <p class="equation">M ⊕ O<sup>⊕n</sup> ≅ M.</p>
-          <p><em>Proof.</em> Write <i>W</i> for the biproduct of copies of <i>O</i> indexed by <i>n</i>, with inclusions ι<sub>j</sub> and projections π<sub>j</sub>. By Lemma 5,</p>
+          <p><em>Proof.</em> Write <i>W</i> for the biproduct of copies of <i>O</i> indexed by <i>n</i>, with inclusions ι<sub>j</sub> and projections π<sub>j</sub>. By Lemma 8,</p>
           <p class="equation">id<sub>W</sub> = ∑<sub>j∈n</sub> ι<sub>j</sub> id<sub>O</sub> π<sub>j</sub> = 0.</p>
           <p>This includes the empty biproduct. The inclusion ι of <i>M</i> into <i>M</i> ⊕ <i>W</i> and the projection π onto <i>M</i> satisfy πι = id<sub>M</sub> and ιπ = diag(id<sub>M</sub>, 0) = id<sub>M⊕W</sub>. ∎</p>
           <p>We now work in the category of <a href="#ref-motives">Chow motives</a> over ℂ with rational coefficients. On <i>X</i> = Spec(ℂ) consider</p>
           <p class="equation">𝟙 = (X, Δ<sub>X</sub>, 0), &nbsp; 𝟘 = (X, 0, 0),</p>
-          <p>where Δ<sub>X</sub> is the diagonal class. The zero correspondence is idempotent. In the idempotent completion the identity of a summand is its defining projector. Lemma 5 therefore identifies 𝟘 as a zero object.</p>
-          <p><strong>Theorem 7.</strong> 1 + 0 = 1.</p>
+          <p>where Δ<sub>X</sub> is the diagonal class. The zero correspondence is idempotent. In the idempotent completion the identity of a summand is its defining projector. Lemma 8 therefore identifies 𝟘 as a zero object.</p>
+          <p><strong>Theorem 10.</strong> 1 + 0 = 1.</p>
           <p><em>Proof.</em> Put R(<i>M</i>) = Hom(𝟙, <i>M</i>), with morphisms acting by postcomposition. We have R(𝟘) = 0 and</p>
           <p class="equation">R(𝟙) = End(𝟙) ≅ CH⁰(X ×<sub>ℂ</sub> X)<sub>ℚ</sub> ≅ ℚ,</p>
           <p>since the class of the point freely generates the Chow group in codimension zero. The projections identify R(𝟙 ⊕ 𝟘) with R(𝟙) ⊕ R(𝟘). The inverse sends a pair of morphisms to the sum of their composites with the corresponding inclusions.</p>
-          <p>Taking <i>n</i> = 1 in Proposition 6 gives 𝟙 ⊕ 𝟘 ≅ 𝟙. Postcomposition with this isomorphism preserves dimension. Using the basis consisting of the identity for R(𝟙) and the empty basis for R(𝟘), we obtain</p>
+          <p>Taking <i>n</i> = 1 in Proposition 9 gives 𝟙 ⊕ 𝟘 ≅ 𝟙. Postcomposition with this isomorphism preserves dimension. Using the basis consisting of the identity for R(𝟙) and the empty basis for R(𝟘), we obtain</p>
           <p class="equation">1 + 0 = dim<sub>ℚ</sub> R(𝟙) + dim<sub>ℚ</sub> R(𝟘)<br>= dim<sub>ℚ</sub> R(𝟙 ⊕ 𝟘) = dim<sub>ℚ</sub> R(𝟙) = 1. ∎</p>
         </section>
         <section id="references">
           <h2>References</h2>
           <ol class="refs">
             <li id="ref-borel">A. Borel, <a href="https://doi.org/10.1007/978-1-4612-0941-6"><cite>Linear Algebraic Groups</cite></a>, 2nd ed., Springer, 1991.</li>
+            <li id="ref-bruns">W. Bruns and J. Gubeladze, <cite>Polytopes, Rings, and K-Theory</cite>, Springer, 2009, Chapter 5, <a href="https://doi.org/10.1007/b105283_5">Isomorphisms and automorphisms</a>.</li>
             <li id="ref-milne">J. S. Milne, <cite>Étale Cohomology</cite>, Princeton University Press, 1980.</li>
             <li id="ref-motives">A. J. Scholl, <cite>Classical motives</cite>, in <cite>Motives</cite>, Proceedings of Symposia in Pure Mathematics 55, Part 1, American Mathematical Society, 1994, 163–187.</li>
           </ol>
